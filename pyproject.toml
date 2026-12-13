@@ -1,6 +1,6 @@
 [project]
 name = "needle-tr"
-version = "1.0.3"
+version = "1.1.0"
 description = "Needle 3 Türkçe Araç Çağırıcı ve Fine-Tuning Sistemi (Cactus Compute)"
 readme = "README.md"
 authors = [
@@ -8,11 +8,12 @@ authors = [
 ]
 requires-python = ">=3.10"
 dependencies = [
-    "cactus-needle[train]>=3.0.5",
+    "cactus-needle==3.0.5",
     "huggingface-hub>=0.20.0",
 ]
 
 [project.optional-dependencies]
+train = ["cactus-needle[train]==3.0.5"]
 dev = [
     "pytest>=8.0",
     "pytest-cov>=5.0",

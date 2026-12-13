@@ -63,7 +63,7 @@ uv run needle-tr generate-data --use-ollama --ollama-model qwen2.5:7b
 Eğitim başlatmadan veri ve parametreleri kontrol et:
 
 ```bash
-uv run needle-tr train --dry-run
+uv run --extra train needle-tr train --dry-run
 ```
 
 ### 3. Fine-Tuning
@@ -71,13 +71,13 @@ uv run needle-tr train --dry-run
 Needle 3 base ağırlıklar (121M parametre, ~29 MB) üzerinde LoRA eğitimi:
 
 ```bash
-uv run needle-tr train --epochs 10
+uv run --extra train needle-tr train --epochs 10
 ```
 
 Hızlı bir deneme için tüm eğitim ayarlarını tek seçenekle küçültebilirsiniz:
 
 ```bash
-uv run needle-tr train --quick --no-build
+uv run --extra train needle-tr train --quick --no-build
 ```
 
 `--quick`; epoch sayısını 1'e, maksimum sekans uzunluğunu 512'ye, LoRA rank'ini
@@ -104,7 +104,7 @@ Tüm parametreler:
 Fine-tuning sonrası **otomatik olarak** çalışır. Manuel çalıştırmak için:
 
 ```bash
-uv run needle-tr build --lora models/adapter.safetensors --out models/needle3-tr.cact
+uv run --extra train needle-tr build --lora models/adapter.safetensors --out models/needle3-tr.cact
 ```
 
 ### 5. Modeli Test Etme

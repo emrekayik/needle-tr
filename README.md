@@ -17,7 +17,7 @@
 
 ### Overview
 
-`needle-tr` is an end-to-end Python framework and CLI tool designed to develop AI models with Turkish **tool calling** (function calling) capabilities, synthesize Turkish datasets, perform **fine-tuning** with LoRA (PEFT), and deploy models to Ollama and edge devices.
+`needle-tr` runs Turkish tool calling on-device, generates synthetic data and trains Needle 3 LoRA adapters. Ollama export creates a prompt and schema for a separate base model or GGUF file.
 
 The project builds upon and extends the lightweight on-device foundation model **[Needle](https://github.com/cactus-compute/needle)** (`cactus-needle`) by [Cactus Compute](https://github.com/cactus-compute/needle), bringing specialized Turkish language understanding, dataset pipelines, and training utilities.
 
@@ -25,9 +25,9 @@ The project builds upon and extends the lightweight on-device foundation model *
 
 ### 🚀 Key Features
 
-- **Built-in Tools:** Predefined functions for weather queries, sending messages, setting alarms, and mathematical calculations.
+- **Example tools** simulate weather, messages and alarms. The calculator evaluates bounded arithmetic expressions locally.
 - **Synthetic Data Generator:** Dataset synthesis (`data/train.jsonl`, `data/val.jsonl`) using seed templates and local Ollama LLMs (`qwen2.5:7b`, etc.).
-- **LoRA Fine-Tuning Pipeline:** Direct integration with Hugging Face `transformers`, `peft`, and `trl` to train open-weights models (e.g., Qwen 2.5 Instruct) on Turkish tool-calling schemas.
+- **Training** uses Needle 3 with JAX, Flax and LoRA.
 - **Ollama Modelfile Export:** Automatic generation of optimized `Modelfile` configs ready for `ollama create`.
 - **On-Device Agent:** Native Python agent execution powered by `cactus-needle` for fast, lightweight local inference.
 - **Automated Benchmark & Charts:** Built-in benchmarking suite measuring tool accuracy, argument matching, JSON validity, and latency, generating vector SVG reports.
@@ -37,7 +37,7 @@ The project builds upon and extends the lightweight on-device foundation model *
 
 ### 📦 Installation
 
-Standard lightweight installation (agent and CLI only, ~20 MB):
+Install the runtime and CLI with pip.
 
 ```bash
 pip install needle-tr
@@ -76,18 +76,14 @@ uv run needle-tr generate-data --use-ollama --ollama-model qwen2.5:7b
 #### 2. Fine-Tuning & Hugging Face Upload
 
 ```bash
-# Dry-run validation (checks dataset and GPU settings without training)
+# Validate training data and settings
 uv run needle-tr train --dry-run
 
 # Run LoRA training
-uv run needle-tr train --base-model Qwen/Qwen2.5-7B-Instruct --epochs 3
+uv run --extra train needle-tr train --epochs 3
 
-# Train and automatically publish LoRA adapter to Hugging Face
-uv run needle-tr train --base-model Qwen/Qwen2.5-7B-Instruct --push-to-hub --hub-model-id username/needle-tr-lora
-
-# Push existing trained model or dataset to Hugging Face Hub anytime
-uv run needle-tr push-hub username/needle-tr-lora --model-dir models/needle_lora
-uv run needle-tr push-hub username/needle-tr-dataset --dataset
+# Train and upload the compiled model
+uv run --extra train needle-tr train --push-to-hub --hub-repo username/needle-tr
 ```
 
 #### 3. Export to Ollama
@@ -104,8 +100,9 @@ ollama run needle-tr "25 * 4 hesapla"
 #### 4. Automated Benchmark
 
 ```bash
-# Evaluate on-device Cactus Needle agent
-uv run needle-tr benchmark --suite
+# Score model predictions without shortcuts or tool execution
+uv run needle-tr benchmark --target model --suite
+uv run needle-tr benchmark --target agent --suite --no-readme --chart agent.svg
 
 # Evaluate Ollama model
 uv run needle-tr benchmark --target ollama --ollama-model needle-tr
@@ -148,6 +145,12 @@ uv run needle-agent
 
 ---
 
+<a id="benchmark"></a>
+
+[Per-query results](benchmarks/v1.1.0.json) for the second run. Exact matches varied from 17/50 to 15/50 across two runs. Neither run correctly abstained on any of the ten negative examples. Review calls before connecting external services.
+
+The 50 handwritten queries have no exact overlap with `data/needle_train.jsonl`. Each category has ten cases. The score includes abstentions. Arguments require identical keys and values after trimming outer whitespace. The previous 210 queries overlapped the training file. The scores are not comparable. Measurements used macOS arm64 and cactus-needle 3.0.5.
+
 <!-- BENCHMARK_START -->
 ### 📊 Benchmark & Evaluation Results
 
@@ -157,20 +160,21 @@ Latest benchmark results measured with the built-in `needle-tr benchmark` tool:
 
 | Metric | Value | Description |
 | :--- | :--- | :--- |
-| **Target Tested** | `Cactus Needle (On-Device Agent)` | Tested environment (Agent / Model) |
-| **Total Test Samples** | **210** | Number of Turkish test queries |
-| **Tool Selection Accuracy** | **%80.0** (168/210) | Correct tool selected rate |
-| **Argument Match Accuracy** | **%62.4** (131/210) | Exact/semantic parameter match rate |
-| **Valid Format Rate** | **%100.0** (210/210) | Cleanly parsed structured output rate |
-| **Average Latency** | **232.1 ms** | Min: 80.2 ms, Max: 1254.0 ms |
-| **Last Updated** | `2026-10-01 02:31:07` | Benchmark execution timestamp |
+| **Target Tested** | `Needle-TR (model)` | Tested environment (Agent / Model) |
+| **Total Test Samples** | **50** | Number of Turkish test queries |
+| **Tool Selection Accuracy** | **%70.0** (35/50) | Correct tool selected rate |
+| **Argument Match Accuracy** | **%30.0** (15/50) | Exact parameter match rate |
+| **Valid Format Rate** | **%94.0** (47/50) | Cleanly parsed structured output rate |
+| **Average Latency** | **116.2 ms** | Min: 59.0 ms, Max: 263.4 ms |
+| **Last Updated** | `2026-12-13 11:43:08` | Benchmark execution timestamp |
 
 | Tool | Tool Accuracy | Argument Match | Samples | Average Latency |
 | :--- | :---: | :---: | :---: | :---: |
-| `calculate` | %92.7 | %63.6 | 55 | 203.8 ms |
-| `get_weather` | %85.5 | %72.7 | 55 | 240.8 ms |
-| `send_message` | %40.0 | %26.0 | 50 | 299.4 ms |
-| `set_alarm` | %100.0 | %86.0 | 50 | 186.4 ms |
+| `get_weather` | %90.0 | %50.0 | 10 | 134.7 ms |
+| `send_message` | %60.0 | %40.0 | 10 | 125.4 ms |
+| `set_alarm` | %100.0 | %20.0 | 10 | 111.0 ms |
+| `calculate` | %100.0 | %40.0 | 10 | 86.7 ms |
+| `no_tool` | %0.0 | %0.0 | 10 | 123.2 ms |
 <!-- BENCHMARK_END -->
 
 ---
@@ -197,7 +201,7 @@ For step-by-step training architecture and dataset formatting, see [FINETUNE_GUI
 
 ### Genel Bakış
 
-`needle-tr`, Türkçe dilinde **tool calling** (araç çağırma) ve **function calling** (fonksiyon çağırma) yeteneklerine sahip yapay zeka modelleri geliştirmek, **synthetic dataset** (sentetik veri kümesi) üretmek, LoRA yöntemiyle **fine-tuning** (modele ince ayar yapma) gerçekleştirmek ve modelleri Ollama üzerinde **deploy** etmek (dağıtmak/yayınlamak) için tasarlanmış uçtan uca bir Python kütüphanesi ve CLI (komut satırı) aracıdır.
+`needle-tr` cihaz üzerinde Türkçe araç çağırma, sentetik veri üretimi ve Needle 3 için LoRA eğitimi sağlar. Ollama komutu ayrı bir temel model veya GGUF için istem ve araç şeması üretir. `.cact` dosyasını dönüştürmez.
 
 Proje, [Cactus Compute](https://github.com/cactus-compute/needle) tarafından geliştirilen ve doğrudan yerel donanımda çalışan **on-device** (cihaz üstü) araç çağırma modeli **[Needle](https://github.com/cactus-compute/needle)** (`cactus-needle`) altyapısını temel alarak Türkçe dil desteği, veri üretim bantları ve eğitim araçlarıyla genişletilmiştir.
 
@@ -205,9 +209,9 @@ Proje, [Cactus Compute](https://github.com/cactus-compute/needle) tarafından ge
 
 ### 🚀 Öne Çıkan Özellikler
 
-- **Yerleşik Türkçe Araçlar (`Built-in Tools`):** Hava durumu sorgulama, mesaj gönderme, alarm kurma ve matematiksel işlem şablon fonksiyonları.
+- **Örnek araçlar** hava, mesaj ve alarm işlemlerini simüle eder. Hesap makinesi sınırlı aritmetik ifadeleri yerel olarak işler.
 - **Sentetik Veri Üretici (`Synthetic Dataset Generator`):** **Seed** (tohum / başlangıç) veriler ve yerel Ollama modelleri (`qwen2.5:7b` vb.) desteğiyle Türkçe veri seti çoğaltma (`data/train.jsonl`, `data/val.jsonl`).
-- **LoRA İnce Ayar Desteği (`LoRA Fine-Tuning`):** Hugging Face `transformers`, `peft` ve `trl` kütüphaneleriyle açık ağırlıklı modelleri Türkçe araç şemasına uyarlama.
+- **Eğitim** Needle 3 üzerinde JAX, Flax ve LoRA kullanır.
 - **Ollama Dağıtımı (`Ollama Deployment`):** Eğitilen modeller için optimize edilmiş `Modelfile` şablonunu otomatik üretme.
 - **Cihaz Üstü Ajan (`On-Device Agent`):** `cactus-needle` ile buluta bağımlı olmadan hızlı ve yerel **inference** (model çıkarımı / tahmin yürütme).
 - **Otomatik Başarım Testi (`Benchmark Suite`):** Araç seçim doğruluğu (`tool accuracy`), parametre eşleşmesi (`argument match`) ve **latency** (yanıt gecikme süresi) ölçen, vektörel SVG grafik üreten yerleşik test aracı.
@@ -217,7 +221,7 @@ Proje, [Cactus Compute](https://github.com/cactus-compute/needle) tarafından ge
 
 ### 📦 Kurulum
 
-Standart hafif kurulum (yalnızca yerel ajan ve CLI, ~20 MB):
+Ajanı ve komut satırı aracını pip ile kurabilirsiniz.
 
 ```bash
 pip install needle-tr
@@ -256,18 +260,14 @@ uv run needle-tr generate-data --use-ollama --ollama-model qwen2.5:7b
 #### 2. İnce Ayar Eğitimi & Hugging Face Dağıtımı (`Fine-Tuning & Hub Push`)
 
 ```bash
-# Dry-run (eğitimi başlatmadan veri setini ve GPU ayarlarını ön doğrulama)
+# Eğitim verisi ve ayarları doğrula
 uv run needle-tr train --dry-run
 
 # LoRA eğitimini başlat
-uv run needle-tr train --base-model Qwen/Qwen2.5-7B-Instruct --epochs 3
+uv run --extra train needle-tr train --epochs 3
 
-# Modeli eğitip otomatik olarak Hugging Face Hub'a yükle
-uv run needle-tr train --base-model Qwen/Qwen2.5-7B-Instruct --push-to-hub --hub-model-id kullanici_adi/needle-tr-lora
-
-# Eğitilmiş modeli veya veri setini dilediğiniz zaman Hugging Face'e aktarın
-uv run needle-tr push-hub kullanici_adi/needle-tr-lora --model-dir models/needle_lora
-uv run needle-tr push-hub kullanici_adi/needle-tr-dataset --dataset
+# Derlenen modeli Hugging Face üzerine yükle
+uv run --extra train needle-tr train --push-to-hub --hub-repo kullanici_adi/needle-tr
 ```
 
 #### 3. Ollama Ortamına Aktarım (`Ollama Export`)
@@ -284,8 +284,9 @@ ollama run needle-tr "25 * 4 hesapla"
 #### 4. Başarım ve Hız Testi (`Benchmark`)
 
 ```bash
-# Cihaz üstü (on-device) Cactus Needle ajanını test et ve grafiği güncelle
-uv run needle-tr benchmark --suite
+# Modeli kural tabanlı kestirmeler ve araç çalıştırma olmadan ölç
+uv run needle-tr benchmark --target model --suite
+uv run needle-tr benchmark --target agent --suite --no-readme --chart agent.svg
 
 # Ollama modelini test et
 uv run needle-tr benchmark --target ollama --ollama-model needle-tr
@@ -328,6 +329,10 @@ uv run needle-agent
 
 ---
 
+[İkinci koşunun sorgu bazında sonuçları](benchmarks/v1.1.0.json) rapora eklendi. İki koşuda tam eşleşme sırasıyla 17/50 ve 15/50 oldu. İki koşuda da model on negatif örneğin hiçbirinde doğru karar veremedi. Harici servislere bağlamadan önce çağrıları doğrulayın.
+
+Elle yazılan 50 sorgunun hiçbiri `data/needle_train.jsonl` içinde birebir yer almıyor. Her grupta on örnek var. Araç çağırmama kararı da puana dahil. Argümanların anahtarları ve değerleri, baştaki ve sondaki boşluklar temizlendikten sonra tam eşleşmeli. Önceki 210 soru eğitim dosyasıyla çakıştığı için sonuçlar karşılaştırılamaz. Ölçüm macOS arm64 ve cactus-needle 3.0.5 ile yapıldı.
+
 <!-- BENCHMARK_TR_START -->
 ### 📊 Benchmark (Başarım Testi) Sonuçları
 
@@ -337,20 +342,21 @@ uv run needle-agent
 
 | Metrik | Değer | Açıklama |
 | :--- | :--- | :--- |
-| **Test Edilen Hedef** | `Cactus Needle (On-Device Agent)` | Test edilen ortam / ajan modeli |
-| **Toplam Test Sorgusu** | **210** | Değerlendirilen Türkçe komut sayısı |
-| **Araç Seçim Doğruluğu** | **%80.0** (168/210) | Doğru fonksiyonu seçme başarısı |
-| **Argüman Doğruluğu** | **%62.4** (131/210) | Parametreleri eksiksiz ayrıştırma oranı |
-| **Geçerli Yanıt Oranı** | **%100.0** (210/210) | Hatasız parse edilen yapısal çıktı oranı |
-| **Ortalama Gecikme (Latency)** | **232.1 ms** | İstek başına ortalama yanıt süresi |
-| **Son Güncelleme** | `2026-10-01 02:31:07` | Testin çalıştırıldığı zaman |
+| **Test Edilen Hedef** | `Needle-TR (model)` | Test edilen ortam / ajan modeli |
+| **Toplam Test Sorgusu** | **50** | Değerlendirilen Türkçe komut sayısı |
+| **Araç Seçim Doğruluğu** | **%70.0** (35/50) | Doğru fonksiyonu seçme başarısı |
+| **Argüman Doğruluğu** | **%30.0** (15/50) | Parametreleri eksiksiz ayrıştırma oranı |
+| **Geçerli Yanıt Oranı** | **%94.0** (47/50) | Hatasız parse edilen yapısal çıktı oranı |
+| **Ortalama Gecikme (Latency)** | **116.2 ms** | İstek başına ortalama yanıt süresi |
+| **Son Güncelleme** | `2026-12-13 11:43:08` | Testin çalıştırıldığı zaman |
 
 | Araç (`Tool`) | Araç Doğruluğu | Argüman Eşleşmesi | Test Sayısı | Ortalama Gecikme |
 | :--- | :---: | :---: | :---: | :---: |
-| `calculate` | %92.7 | %63.6 | 55 | 203.8 ms |
-| `get_weather` | %85.5 | %72.7 | 55 | 240.8 ms |
-| `send_message` | %40.0 | %26.0 | 50 | 299.4 ms |
-| `set_alarm` | %100.0 | %86.0 | 50 | 186.4 ms |
+| `get_weather` | %90.0 | %50.0 | 10 | 134.7 ms |
+| `send_message` | %60.0 | %40.0 | 10 | 125.4 ms |
+| `set_alarm` | %100.0 | %20.0 | 10 | 111.0 ms |
+| `calculate` | %100.0 | %40.0 | 10 | 86.7 ms |
+| `no_tool` | %0.0 | %0.0 | 10 | 123.2 ms |
 <!-- BENCHMARK_TR_END -->
 
 ---

@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.10"
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
@@ -879,10 +879,10 @@ wheels = [
 
 [[package]]
 name = "needle-tr"
-version = "1.0.1"
+version = "1.1.0"
 source = { editable = "." }
 dependencies = [
-    { name = "cactus-needle", extra = ["train"] },
+    { name = "cactus-needle" },
     { name = "huggingface-hub" },
 ]
 
@@ -891,15 +891,19 @@ dev = [
     { name = "pytest" },
     { name = "pytest-cov" },
 ]
+train = [
+    { name = "cactus-needle", extra = ["train"] },
+]
 
 [package.metadata]
 requires-dist = [
-    { name = "cactus-needle", extras = ["train"], specifier = ">=3.0.5" },
+    { name = "cactus-needle", specifier = "==3.0.5" },
+    { name = "cactus-needle", extras = ["train"], marker = "extra == 'train'", specifier = "==3.0.5" },
     { name = "huggingface-hub", specifier = ">=0.20.0" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0" },
     { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=5.0" },
 ]
-provides-extras = ["dev"]
+provides-extras = ["train", "dev"]
 
 [[package]]
 name = "nest-asyncio"

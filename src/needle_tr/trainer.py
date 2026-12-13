@@ -1,7 +1,7 @@
 """Needle 3 Türkçe Araç Çağırıcı için LoRA Fine-Tuning ve Model Derleyicisi.
 
 Cactus Needle 3 spesifikasyonuna (https://cactuscompute.com/blog/finetuning-needle) göre:
-1. data/train.jsonl ve data/val.jsonl dosyalarını doğrular.
+1. Eğitim dosyasını doğrular.
 2. JAX / Flax altyapısıyla taban model dondurularak dikkat katmanlarında LoRA adaptörü eğitilir.
 3. --dry-run desteği ile veri doğrulaması, negatif örnek oranı ve adım sayısı hesabı yapar.
 4. 'needle build' adımı ile LoRA adaptörü taban ağırlıklarla birleştirilip 4-bit .cact dosyasına derlenir.
@@ -116,7 +116,7 @@ def dry_run_validation(config: TrainingConfig) -> bool:
         print("\n[UYARI] Veri setinde hiç negatif ('answers': []) örnek bulunamadı!")
         print("  Cactus rehberine göre: Negatif örnekler (yaklaşık 1/8 oranında) eklenmezse,")
         print("  eğitilen model her kullanıcı cümlesine zorla bir araç çağırmaya çalışır.")
-    else:
+    elif 0.12 <= negative_ratio <= 0.15:
         print("  ✓ Negatif örnek dengesi uygun (~%12-15 aralığı).")
 
     if with_reasoning == 0:
@@ -148,15 +148,15 @@ def dry_run_validation(config: TrainingConfig) -> bool:
     return True
 
 
-def run_training(config: TrainingConfig, dry_run: bool = False):
+def run_training(config: TrainingConfig, dry_run: bool = False) -> bool:
     """Needle 3 fine-tune ve build akışını çalıştırır."""
     is_valid = dry_run_validation(config)
     if not is_valid:
-        return
+        return False
 
     if dry_run:
         print("\n[BİLGİ] Dry-run modu tamamlandı. Gerçek eğitim başlatılmadı.")
-        return
+        return True
 
     # Gerekli dizinleri hazırla
     out_dir = Path(config.output_dir)
@@ -176,6 +176,7 @@ def run_training(config: TrainingConfig, dry_run: bool = False):
 
         # Needle 3 finetune_local beklenen argparse Namespace
         ft_args = argparse.Namespace(
+            checkpoint_dir=str(out_dir.resolve()),
             jsonl_path=str(Path(config.data_path).resolve()),
             checkpoint=config.checkpoint,    # None ise DEFAULT_BASE (checkpoints/needle3.safetensors)
             epochs=config.epochs,
@@ -196,7 +197,7 @@ def run_training(config: TrainingConfig, dry_run: bool = False):
         print(f"\n[HATA] Fine-tuning sırasında hata oluştu: {e}")
         import traceback
         traceback.print_exc()
-        return
+        return False
 
     # 2. Aşama: Model Birleştirme ve .cact Dışa Aktarma (needle build)
     if config.auto_build:
@@ -231,3 +232,5 @@ def run_training(config: TrainingConfig, dry_run: bool = False):
             print(f"\n[UYARI] Model derleme (build) sırasında hata: {e}")
             import traceback
             traceback.print_exc()
+            return False
+    return True

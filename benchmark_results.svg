@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 465" width="100%" height="100%">
   <defs>
     <!-- Arka plan ve kart gradyanları -->
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -34,71 +34,74 @@
   </style>
 
   <!-- Arka Plan -->
-  <rect width="820" height="420" rx="16" fill="url(#bgGrad)" stroke="#334155" stroke-width="1" />
+  <rect width="920" height="465" rx="16" fill="url(#bgGrad)" stroke="#334155" stroke-width="1" />
 
   <!-- Başlık ve Meta -->
   <text x="32" y="44" class="title">⚡ Needle-TR Benchmark Raporu</text>
-  <text x="32" y="68" class="subtitle">Hedef: <tspan fill="#38bdf8" font-weight="600">Cactus Needle (On-Device Agent)</tspan> | Test Sayısı: 210 | Tarih: 2026-10-01 02:31:07</text>
+  <text x="32" y="68" class="subtitle">Hedef: <tspan fill="#38bdf8" font-weight="600">Needle-TR (model)</tspan> | Test Sayısı: 50 | Tarih: 2026-12-13 11:43:08</text>
 
   <!-- KPI Kartları -->
   <g transform="translate(32, 96)" filter="url(#shadow)">
     <rect width="175" height="86" rx="12" fill="url(#cardGrad)" stroke="#334155" stroke-width="1" />
     <text x="14" y="24" class="kpi-title">Araç Doğruluğu</text>
-    <text x="14" y="54" class="kpi-value" fill="#38bdf8">%80.0</text>
-    <text x="14" y="72" class="kpi-sub">168/210 başarılı</text>
+    <text x="14" y="54" class="kpi-value" fill="#38bdf8">%70.0</text>
+    <text x="14" y="72" class="kpi-sub">35/50 başarılı</text>
   </g>
   <g transform="translate(223, 96)" filter="url(#shadow)">
     <rect width="175" height="86" rx="12" fill="url(#cardGrad)" stroke="#334155" stroke-width="1" />
     <text x="14" y="24" class="kpi-title">Argüman Doğruluğu</text>
-    <text x="14" y="54" class="kpi-value" fill="#818cf8">%62.4</text>
-    <text x="14" y="72" class="kpi-sub">131/210 eşleşme</text>
+    <text x="14" y="54" class="kpi-value" fill="#818cf8">%30.0</text>
+    <text x="14" y="72" class="kpi-sub">15/50 eşleşme</text>
   </g>
   <g transform="translate(414, 96)" filter="url(#shadow)">
     <rect width="175" height="86" rx="12" fill="url(#cardGrad)" stroke="#334155" stroke-width="1" />
     <text x="14" y="24" class="kpi-title">Geçerli Çağrı Oranı</text>
-    <text x="14" y="54" class="kpi-value" fill="#34d399">%100.0</text>
-    <text x="14" y="72" class="kpi-sub">210/210 parse edildi</text>
+    <text x="14" y="54" class="kpi-value" fill="#34d399">%94.0</text>
+    <text x="14" y="72" class="kpi-sub">47/50 parse edildi</text>
   </g>
   <g transform="translate(605, 96)" filter="url(#shadow)">
     <rect width="175" height="86" rx="12" fill="url(#cardGrad)" stroke="#334155" stroke-width="1" />
     <text x="14" y="24" class="kpi-title">Ortalama Gecikme</text>
-    <text x="14" y="54" class="kpi-value" fill="#f472b6">232.1 ms</text>
-    <text x="14" y="72" class="kpi-sub">min: 80.2 / max: 1254.0</text>
+    <text x="14" y="54" class="kpi-value" fill="#f472b6">116.2 ms</text>
+    <text x="14" y="72" class="kpi-sub">min: 59.0 / max: 263.4</text>
   </g>
 
   <!-- Araç Bazında Başarım Dağılımı -->
   <text x="32" y="226" class="section-title">📊 Araç Bazında Doğruluk Dağılımı</text>
-  <rect x="32" y="238" width="756" height="158" rx="12" fill="url(#cardGrad)" stroke="#334155" stroke-width="1" filter="url(#shadow)" />
-  <!-- Tool: calculate -->
-  <text x="52" y="284" class="tool-label">calculate()</text>
+  <rect x="32" y="238" width="856" height="203" rx="12" fill="url(#cardGrad)" stroke="#334155" stroke-width="1" filter="url(#shadow)" />
+  <text x="52" y="284" class="tool-label">get_weather</text>
   <!-- Background bar -->
   <rect x="220" y="270" width="380" height="18" rx="9" fill="#1e293b" stroke="#334155" stroke-width="1" />
   <!-- Fill bar -->
-  <rect x="220" y="270" width="352" height="18" rx="9" fill="url(#barGradCyan)" />
+  <rect x="220" y="270" width="342" height="18" rx="9" fill="url(#barGradCyan)" />
   <!-- Percent & Details -->
-  <text x="616" y="284" class="tool-stat"><tspan fill="#38bdf8" font-weight="700">%92.7</tspan> (Araç) | <tspan fill="#818cf8">%63.6</tspan> (Arg) | <tspan fill="#94a3b8">203.8ms</tspan></text>
-  <!-- Tool: get_weather -->
-  <text x="52" y="322" class="tool-label">get_weather()</text>
+  <text x="616" y="284" class="tool-stat"><tspan fill="#38bdf8" font-weight="700">%90.0</tspan> (Araç) | <tspan fill="#818cf8">%50.0</tspan> (Arg) | <tspan fill="#94a3b8">134.7ms</tspan></text>
+  <text x="52" y="322" class="tool-label">send_message</text>
   <!-- Background bar -->
   <rect x="220" y="308" width="380" height="18" rx="9" fill="#1e293b" stroke="#334155" stroke-width="1" />
   <!-- Fill bar -->
-  <rect x="220" y="308" width="324" height="18" rx="9" fill="url(#barGradCyan)" />
+  <rect x="220" y="308" width="228" height="18" rx="9" fill="url(#barGradCyan)" />
   <!-- Percent & Details -->
-  <text x="616" y="322" class="tool-stat"><tspan fill="#38bdf8" font-weight="700">%85.5</tspan> (Araç) | <tspan fill="#818cf8">%72.7</tspan> (Arg) | <tspan fill="#94a3b8">240.8ms</tspan></text>
-  <!-- Tool: send_message -->
-  <text x="52" y="360" class="tool-label">send_message()</text>
+  <text x="616" y="322" class="tool-stat"><tspan fill="#38bdf8" font-weight="700">%60.0</tspan> (Araç) | <tspan fill="#818cf8">%40.0</tspan> (Arg) | <tspan fill="#94a3b8">125.4ms</tspan></text>
+  <text x="52" y="360" class="tool-label">set_alarm</text>
   <!-- Background bar -->
   <rect x="220" y="346" width="380" height="18" rx="9" fill="#1e293b" stroke="#334155" stroke-width="1" />
   <!-- Fill bar -->
-  <rect x="220" y="346" width="152" height="18" rx="9" fill="url(#barGradCyan)" />
+  <rect x="220" y="346" width="380" height="18" rx="9" fill="url(#barGradCyan)" />
   <!-- Percent & Details -->
-  <text x="616" y="360" class="tool-stat"><tspan fill="#38bdf8" font-weight="700">%40.0</tspan> (Araç) | <tspan fill="#818cf8">%26.0</tspan> (Arg) | <tspan fill="#94a3b8">299.4ms</tspan></text>
-  <!-- Tool: set_alarm -->
-  <text x="52" y="398" class="tool-label">set_alarm()</text>
+  <text x="616" y="360" class="tool-stat"><tspan fill="#38bdf8" font-weight="700">%100.0</tspan> (Araç) | <tspan fill="#818cf8">%20.0</tspan> (Arg) | <tspan fill="#94a3b8">111.0ms</tspan></text>
+  <text x="52" y="398" class="tool-label">calculate</text>
   <!-- Background bar -->
   <rect x="220" y="384" width="380" height="18" rx="9" fill="#1e293b" stroke="#334155" stroke-width="1" />
   <!-- Fill bar -->
   <rect x="220" y="384" width="380" height="18" rx="9" fill="url(#barGradCyan)" />
   <!-- Percent & Details -->
-  <text x="616" y="398" class="tool-stat"><tspan fill="#38bdf8" font-weight="700">%100.0</tspan> (Araç) | <tspan fill="#818cf8">%86.0</tspan> (Arg) | <tspan fill="#94a3b8">186.4ms</tspan></text>
+  <text x="616" y="398" class="tool-stat"><tspan fill="#38bdf8" font-weight="700">%100.0</tspan> (Araç) | <tspan fill="#818cf8">%40.0</tspan> (Arg) | <tspan fill="#94a3b8">86.7ms</tspan></text>
+  <text x="52" y="436" class="tool-label">no_tool</text>
+  <!-- Background bar -->
+  <rect x="220" y="422" width="380" height="18" rx="9" fill="#1e293b" stroke="#334155" stroke-width="1" />
+  <!-- Fill bar -->
+  <rect x="220" y="422" width="0" height="18" rx="9" fill="url(#barGradCyan)" />
+  <!-- Percent & Details -->
+  <text x="616" y="436" class="tool-stat"><tspan fill="#38bdf8" font-weight="700">%0.0</tspan> (Araç) | <tspan fill="#818cf8">%0.0</tspan> (Arg) | <tspan fill="#94a3b8">123.2ms</tspan></text>
 </svg>

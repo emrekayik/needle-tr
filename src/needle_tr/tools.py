@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import ast
+import math
+import operator
 import inspect
 import re
 from typing import Any, Callable, Dict, List, Optional
@@ -22,12 +25,39 @@ def set_alarm(time: str, label: str = "Alarm") -> Dict[str, Any]:
     return {"time": time, "label": label, "status": "kuruldu"}
 
 
+_OPERATIONS = {
+    ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
+    ast.Div: operator.truediv, ast.FloorDiv: operator.floordiv,
+    ast.Mod: operator.mod, ast.Pow: operator.pow,
+}
+
+
+def _arithmetic(node):
+    if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+        result = node.value
+    elif isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
+        value = _arithmetic(node.operand)
+        result = -value if isinstance(node.op, ast.USub) else value
+    elif isinstance(node, ast.BinOp) and type(node.op) in _OPERATIONS:
+        left, right = _arithmetic(node.left), _arithmetic(node.right)
+        if isinstance(node.op, ast.Pow) and abs(right) > 100:
+            raise ValueError("Exponent too large")
+        result = _OPERATIONS[type(node.op)](left, right)
+    else:
+        raise ValueError("Unsupported expression")
+    if isinstance(result, complex) or not math.isfinite(result) or abs(result) > 1e100:
+        raise ValueError("Out of range")
+    return result
+
+
 def calculate(expression: str) -> Dict[str, Any]:
     """Calculate a mathematical expression."""
+    if len(expression) > 256:
+        return {"expression": expression, "result": None}
     expression = re.sub(r"\s*(?:hesapla|hesaplayabilir misin|kaç eder)\s*[?.!]*$", "", expression.strip(), flags=re.IGNORECASE)
     try:
-        result = eval(expression, {"__builtins__": None}, {})
-    except Exception:
+        result = _arithmetic(ast.parse(expression, mode="eval").body)
+    except (ArithmeticError, SyntaxError, ValueError, RecursionError):
         result = None
     return {"expression": expression, "result": result}
 

@@ -25,6 +25,12 @@ jobs:
       - name: Set up Python
         run: uv python install 3.12
 
+      - name: Verify release
+        run: |
+          uv sync --locked --python 3.12 --extra dev
+          uv run --no-sync pytest
+          uv run --no-sync python -c 'import os, importlib.metadata as m; assert "v" + m.version("needle-tr") == os.environ["GITHUB_REF_NAME"]'
+
       - name: Build distribution packages
         run: uv build
 

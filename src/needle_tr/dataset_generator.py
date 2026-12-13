@@ -4,7 +4,7 @@ Cactus Needle 3 spesifikasyonuna (https://cactuscompute.com/blog/finetuning-need
 1. Her satırda tek bir JSON objesi: `query`, `tools`, `answers`, `reasoning`.
 2. Gerekçelendirme (reasoning): Argümanların sorgudaki kaynak karşılıklarını bağlar (grounding).
 3. Negatif / Konu dışı örnekler: 'answers': [] (~1/8 oranında). Modelin her şeye araç çağırmasını engeller.
-4. Çevrimdışı zengin sentetik çoğaltıcı ve isteğe bağlı OpenRouter / Ollama entegrasyonu.
+4. Çevrimdışı zengin sentetik çoğaltıcı ve isteğe bağlı Ollama entegrasyonu.
 """
 
 from __future__ import annotations
@@ -17,6 +17,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from .evaluation import evaluation_cases
 from .tools import get_needle_tools_schema
 
 # ==============================================================================
@@ -235,18 +236,25 @@ def generate_synthetic_samples(num_samples: int = 100) -> List[Dict[str, Any]]:
     schemas = get_needle_tools_schema()
     samples: List[Dict[str, Any]] = []
 
-    # Negatif örnek hedefi: yaklaşık %12.5 (1/8)
-    num_negatives = max(1, num_samples // 8)
+    if num_samples < 1:
+        raise ValueError("num_samples must be positive")
+    negatives = list(dict.fromkeys(
+        [s["query"] for s in SEED_EXAMPLES if not s["answers"]] + OFF_TOPIC_QUERIES
+    ))
+    num_negatives = min(len(negatives), max(1, num_samples // 8))
     num_positives = num_samples - num_negatives
+    seen = {case["query"].casefold() for case in evaluation_cases()}
+    for seed in SEED_EXAMPLES:
+        key = seed["query"].casefold()
+        if seed["answers"] and key not in seen and len(samples) < num_positives:
+            samples.append(dict(seed, tools=schemas))
+            seen.add(key)
 
-    # Önce tohumları ekle
-    for s in SEED_EXAMPLES:
-        row = dict(s)
-        row["tools"] = schemas
-        samples.append(row)
-
-    # Pozitif sentetik örnekler üret
+    attempts = 0
     while len(samples) < num_positives:
+        attempts += 1
+        if attempts > 50 * num_samples:
+            raise ValueError("Insufficient unique templates for requested sample count")
         choice = rng.choice(["weather", "message", "alarm", "calc"])
         if choice == "weather":
             city = rng.choice(CITIES)
@@ -318,20 +326,43 @@ def generate_synthetic_samples(num_samples: int = 100) -> List[Dict[str, Any]]:
                 "reasoning": r,
             })
 
-    # Negatif örnekleri ekle
-    neg_idx = 0
-    while len(samples) < num_samples:
-        q = OFF_TOPIC_QUERIES[neg_idx % len(OFF_TOPIC_QUERIES)]
-        samples.append({
-            "query": q,
-            "tools": schemas,
-            "answers": [],
-            "reasoning": "",
-        })
-        neg_idx += 1
+        if q.casefold() in seen:
+            samples.pop()
+        else:
+            seen.add(q.casefold())
+
+    for q in rng.sample(negatives, num_negatives):
+        samples.append(dict(query=q, tools=schemas, answers=[], reasoning=""))
 
     rng.shuffle(samples)
-    return samples[:num_samples]
+    return samples
+
+
+def _augment(samples, host, model):
+    """Rewrite a subset of positive queries while preserving all literal arguments."""
+    reserved = {row["query"].casefold() for row in samples + evaluation_cases()}
+    changed = 0
+    for row in [s for s in samples if s["answers"]][::5]:
+        values = list(row["answers"][0]["arguments"].values())
+        prompt = (
+            "Türkçe komutu anlamını değiştirmeden farklı ifade et. "
+            "Şu değerleri harfiyen koru: " + json.dumps(values, ensure_ascii=False)
+            + '. Yalnızca {"query": "..."} JSON nesnesi döndür. Komut: ' + row["query"]
+        )
+        request = urllib.request.Request(
+            host.rstrip("/") + "/api/generate",
+            data=json.dumps(dict(model=model, prompt=prompt, stream=False, format="json")).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        with urllib.request.urlopen(request, timeout=60) as response:
+            query = json.loads(json.load(response)["response"])["query"].strip()
+        if query.casefold() not in reserved and all(v in query for v in values):
+            reserved.add(query.casefold())
+            row["query"] = query
+            changed += 1
+    if not changed:
+        raise ValueError("Ollama returned no usable variations")
+    print(f"Ollama ile değiştirilen sorgu sayısı: {changed}")
 
 
 # ==============================================================================
@@ -350,11 +381,14 @@ def build_dataset(
     out_path = Path(output_dir)
     out_path.mkdir(parents=True, exist_ok=True)
 
+    if num_samples < 2 or not 0 < train_ratio < 1:
+        raise ValueError("Need at least two samples and 0 < train_ratio < 1")
     dataset = generate_synthetic_samples(num_samples)
-
-    split_idx = int(len(dataset) * train_ratio)
+    if use_ollama:
+        _augment(dataset, ollama_host, ollama_model)
+    split_idx = max(1, min(num_samples - 1, int(len(dataset) * train_ratio)))
     train_data = dataset[:split_idx]
-    val_data = dataset[split_idx:] if split_idx < len(dataset) else dataset[:2]
+    val_data = dataset[split_idx:]
 
     train_file = out_path / "train.jsonl"
     val_file = out_path / "val.jsonl"

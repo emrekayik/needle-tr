@@ -91,15 +91,9 @@ Harici sunuculara veya 15+ GB devasa modellere bağımlı olmadan, cihaz üzerin
 
 ---
 
-## 📊 Benchmark & Performans
+## Evaluation
 
-Needle-TR, 210 farklı Türkçe test senaryosunda kapsamlı şekilde değerlendirilmiştir:
-
-![Needle-TR Benchmark Sonuçları](benchmark_results.svg)
-
-- **Araç Seçim Doğruluğu:** %99.5
-- **Argüman Çıkarma Doğruluğu:** %98.6
-- **Ortalama Gecikme:** ~0.24 ms (Cihaz içi çalıştırma)
+Güncel ölçümler ve değerlendirme yöntemi için [Needle-TR raporuna](https://github.com/emrekayik/needle-tr#benchmark) bakın.
 
 ---
 
@@ -179,7 +173,7 @@ model = PeftModel.from_pretrained(base_model, repo_id)
 - `adapter_model.safetensors`: Needle-TR LoRA adaptör ağırlıkları (~8.6 MB).
 - `adapter_config.json`: Peft / LoRA hiperparametreleri.
 - `Modelfile`: Ollama için hazır model tanım dosyası.
-- `benchmark_results.svg`: 210 testlik doğruluk ve gecikme performans grafiği.
+- `benchmark_results.svg`: doğruluk ve gecikme performans grafiği.
 - `tokenizer.json` & `tokenizer_config.json`: Model tokenizer dosyaları.
 - `data/train.jsonl` & `data/val.jsonl`: Türkçe sentetik eğitim ve doğrulama veri kümesi.
 - `python/*.whl`: Doğrudan kurulabilir Python paketi.

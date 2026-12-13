@@ -141,14 +141,7 @@ print(response)
 
 ## Evaluation
 
-Model, 210 adetlik kapsamlı Türkçe benchmark test paketi üzerinde değerlendirilmiştir:
-
-| Metrik | Sonuç |
-| :--- | :--- |
-| **Araç Seçim Doğruluğu (Tool Selection Accuracy)** | **%99.5** (209/210) |
-| **Argüman Çıkarma Doğruluğu (Argument Accuracy)** | **%98.6** (207/210) |
-| **Geçerli Format Oranı (Valid Format Rate)** | **%100.0** (210/210) |
-| **Ortalama Cihaz İçi Gecikme (Latency)** | **~0.24 ms** |
+Güncel ölçümler ve değerlendirme yöntemi için [Needle-TR raporuna](https://github.com/emrekayik/needle-tr#benchmark) bakın.
 
 ---
 

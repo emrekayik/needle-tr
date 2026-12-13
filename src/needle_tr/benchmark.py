@@ -14,177 +14,22 @@ import re
 import time
 import urllib.error
 import urllib.request
+from html import escape
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 
-def generate_comprehensive_benchmark_suite() -> List[Dict[str, Any]]:
-    """En az 200 adet (210) kapsamlı ve gerçekçi Türkçe araç çağırma test kümesi üretir."""
-    suite: List[Dict[str, Any]] = []
+from .evaluation import evaluation_cases
 
-    # 1. calculate (55 test)
-    math_samples = [
-        ("25 * 4 hesapla", "25 * 4"),
-        ("15 ile 48'i topla", "15 + 48"),
-        ("120 bölü 6 kaç eder?", "120 / 6"),
-        ("7'nin karesini al", "7 ** 2"),
-        ("250'den 85 çıkar", "250 - 85"),
-        ("18 çarpı 5 işlemini yap", "18 * 5"),
-        ("350 artı 145 kaç eder?", "350 + 145"),
-        ("81'in karekökü kaçtır?", "81 ** 0.5"),
-        ("2 üzeri 8 hesapla", "2 ** 8"),
-        ("1000'i 25'e böl", "1000 / 25"),
-        ("45 ile 55'i topla", "45 + 55"),
-        ("600 eksi 275", "600 - 275"),
-        ("12 * 12 kaç yapar?", "12 * 12"),
-        ("144 / 12 hesapla", "144 / 12"),
-        ("5'in küpü nedir?", "5 ** 3"),
-        ("(10 + 5) * 3 sonucunu bul", "(10 + 5) * 3"),
-        ("500 * 0.18 hesapla", "500 * 0.18"),
-        ("320 bölü 4", "320 / 4"),
-        ("75 + 125 topla", "75 + 125"),
-        ("90 eksi 45", "90 - 45"),
-        ("14 * 6 kaç eder?", "14 * 6"),
-        ("100 / 5 işlemini hesapla", "100 / 5"),
-        ("4 üzeri 4 nedir?", "4 ** 4"),
-        ("150 + 250 kaç eder?", "150 + 250"),
-        ("500 - 180 sonucunu ver", "500 - 180"),
-        ("16 çarpı 4 hesapla", "16 * 4"),
-        ("240 / 8", "240 / 8"),
-        ("3 ** 4 kaç yapar?", "3 ** 4"),
-        ("125 + 375 işlemini topla", "125 + 375"),
-        ("1000 - 450", "1000 - 450"),
-        ("25 * 25 kaç eder?", "25 * 25"),
-        ("72 / 9", "72 / 9"),
-        ("10 üzeri 3 hesapla", "10 ** 3"),
-        ("85 + 65 topla", "85 + 65"),
-        ("400 - 150 sonucu nedir?", "400 - 150"),
-        ("30 * 15", "30 * 15"),
-        ("96 / 8 hesapla", "96 / 8"),
-        ("6'nın karesi kaçtır?", "6 ** 2"),
-        ("50 + 75 + 25 topla", "50 + 75 + 25"),
-        ("300 eksi 120", "300 - 120"),
-        ("9 * 9 kaç eder?", "9 * 9"),
-        ("180 / 3", "180 / 3"),
-        ("2 üzeri 10 hesapla", "2 ** 10"),
-        ("220 + 180 topla", "220 + 180"),
-        ("850 - 350", "850 - 350"),
-        ("7 * 8 kaç yapar?", "7 * 8"),
-        ("150 / 10 hesapla", "150 / 10"),
-        ("8'in karesi nedir?", "8 ** 2"),
-        ("65 + 35 kaç eder?", "65 + 35"),
-        ("500 - 75", "500 - 75"),
-        ("11 * 11 hesapla", "11 * 11"),
-        ("200 / 4 işlemini yap", "200 / 4"),
-        ("3 üzeri 3 kaçtır?", "3 ** 3"),
-        ("130 + 70 topla", "130 + 70"),
-        ("700 - 250 sonucu", "700 - 250"),
-    ]
-    for q, expr in math_samples:
-        suite.append({
-            "query": q,
-            "expected_tool": "calculate",
-            "expected_args": {"expression": expr},
-        })
-
-    # 2. get_weather (55 test)
-    cities = [
-        "İstanbul", "Ankara", "İzmir", "Bursa", "Antalya", "Adana", "Konya", "Trabzon",
-        "Gaziantep", "Diyarbakır", "Samsun", "Eskişehir", "Kayseri", "Şanlıurfa", "Erzurum",
-        "Van", "Bodrum", "Çeşme", "Alanya", "Kadıköy", "Mersin", "Hatay", "Malatya",
-        "Sivas", "Batman", "Mardin", "Rize", "Ordu", "Çanakkale", "Edirne", "Lagos",
-        "Londra", "Paris", "Berlin", "Tokyo", "Roma", "Madrid", "Amsterdam", "Viyana",
-        "Prag", "Brüksel", "Kopenhag", "Oslo", "Stockholm", "Helsinki", "Varşova", "Atina",
-        "Moskova", "Seul", "Pekin", "Dubai", "Kahire", "Sidney", "Toronto", "Şikago"
-    ]
-    templates_weather = [
-        "{city}'de hava durumu nasıl?",
-        "{city} için hava durumunu göster",
-        "{city}'da hava kaç derece?",
-        "{city} hava sıcaklığı nedir?",
-        "{city} hava tahminini getir",
-    ]
-    for i, city in enumerate(cities):
-        tmpl = templates_weather[i % len(templates_weather)]
-        suite.append({
-            "query": tmpl.format(city=city),
-            "expected_tool": "get_weather",
-            "expected_args": {"city": city},
-        })
-
-    # 3. send_message (50 test)
-    recipients = [
-        "Ahmet", "Mehmet", "Ayşe", "Fatma", "Ali", "Zeynep", "Can", "Elif", "Mustafa", "Burak",
-        "Cem", "Deniz", "Ece", "Emre", "Hakan", "Selin", "Murat", "Seda", "Ozan", "Gamze",
-        "Kerem", "Leyla", "Onur", "Pınar", "Serkan", "Tuğçe", "Volkan", "Yasemin", "Barış", "Beyza",
-        "Kaan", "Melis", "Tolga", "İrem", "Sinan", "Damla", "Mert", "Derya", "Arda", "Selen",
-        "Alper", "Aslı", "Berk", "Büşra", "Cenk", "Ceren", "Doruk", "Ezgi", "Furkan", "Gizem"
-    ]
-    messages = [
-        "Toplantı başladı", "Yarın saat 10'da ofisteyim", "Raporu e-postana gönderdim",
-        "Akşam yemeğe geliyor musun?", "Dosyaları teslim ettim", "Görüşme ertelendi",
-        "Lütfen beni ara", "Yola çıktım, 15 dakikaya oradayım", "Sunum hazır", "İyi akşamlar",
-        "Projeyi tamamladım", "Sözleşmeyi imzaladım", "Giriş kartımı unuttum", "Bugün evden çalışıyorum",
-        "Haftalık bülten yayında", "Yemeğe çıktım", "Kod incelemesi tamamlandı", "Müşteri onay verdi",
-        "Tebrikler!", "Yarınki uçak biletini aldım", "Toplantı linkini gönderdim", "Yeni sürüme geçtik",
-        "Dokümanları güncelledim", "Ofise vardım", "Öğleden sonra müsaitim"
-    ]
-    for i, rec in enumerate(recipients):
-        msg = messages[i % len(messages)]
-        pattern_type = i % 3
-        if pattern_type == 0:
-            q = f"{rec}'e '{msg}' mesajı gönder"
-        elif pattern_type == 1:
-            q = f"{rec}'e '{msg}' diye mesaj ilet"
-        else:
-            q = f"{rec}'e mesaj at: {msg}"
-        suite.append({
-            "query": q,
-            "expected_tool": "send_message",
-            "expected_args": {"recipient": rec, "message": msg},
-        })
-
-    # 4. set_alarm (50 test)
-    times = [
-        "06:00", "06:30", "07:00", "07:15", "07:30", "07:45", "08:00", "08:15", "08:30", "09:00",
-        "09:15", "09:30", "10:00", "10:30", "11:00", "11:45", "12:00", "12:30", "13:00", "13:30",
-        "14:00", "14:15", "14:45", "15:00", "15:30", "16:00", "16:30", "17:00", "17:30", "18:00",
-        "18:15", "18:30", "19:00", "19:30", "20:00", "20:15", "20:30", "21:00", "21:30", "22:00",
-        "22:15", "22:30", "23:00", "23:15", "23:30", "05:00", "05:30", "05:45", "06:15", "06:45"
-    ]
-    labels = [
-        "Uyanış", "Toplantı", "İlaç", "Ders", "Antrenman", "Uçuş", "Fırın", "Görüşme",
-        "Mola", "Kahvaltı", "Öğle Yemeği", "Servis", "Hatırlatıcı", "Sunum", "Vardiya"
-    ]
-    for i, t in enumerate(times):
-        if i % 3 == 0:
-            q = f"Saat {t}'a alarm kur"
-            args = {"time": t}
-        else:
-            lbl = labels[i % len(labels)]
-            if i % 2 == 0:
-                q = f"{t}'ye {lbl} alarmı kur"
-            else:
-                q = f"Sabah {t}'e {lbl} alarmı ayarla"
-            args = {"time": t, "label": lbl}
-        suite.append({
-            "query": q,
-            "expected_tool": "set_alarm",
-            "expected_args": args,
-        })
-
-    return suite
-
-
-DEFAULT_BENCHMARK_DATA = generate_comprehensive_benchmark_suite()
+DEFAULT_BENCHMARK_DATA = evaluation_cases()
 
 
 @dataclass
 class TestCaseResult:
     query: str
-    expected_tool: str
+    expected_tool: Optional[str]
     expected_args: Dict[str, Any]
     predicted_tool: Optional[str]
     predicted_args: Dict[str, Any]
@@ -218,10 +63,10 @@ def load_test_cases(dataset_path: Optional[Path] = None, use_builtin_suite: bool
     if use_builtin_suite:
         return DEFAULT_BENCHMARK_DATA
 
-    if dataset_path and dataset_path.exists():
+    if dataset_path is not None:
         cases = []
         with open(dataset_path, "r", encoding="utf-8") as f:
-            for line in f:
+            for number, line in enumerate(f, 1):
                 line = line.strip()
                 if not line:
                     continue
@@ -244,7 +89,11 @@ def load_test_cases(dataset_path: Optional[Path] = None, use_builtin_suite: bool
                         })
                     elif "query" in obj and "answers" in obj:
                         answers = obj.get("answers", [])
-                        if answers and isinstance(answers, list) and len(answers) > 0:
+                        if not isinstance(answers, list):
+                            raise ValueError("answers must be a list")
+                        if answers:
+                            if len(answers) != 1:
+                                raise ValueError("Multiple calls are unsupported")
                             first_ans = answers[0]
                             cases.append({
                                 "query": obj["query"],
@@ -263,10 +112,18 @@ def load_test_cases(dataset_path: Optional[Path] = None, use_builtin_suite: bool
                             "expected_tool": obj["tool"],
                             "expected_args": obj.get("arguments", {}),
                         })
-                except Exception:
-                    continue
+                    else:
+                        raise ValueError("Unknown schema")
+                    case = cases[-1]
+                    if not case["query"] or not isinstance(case["expected_args"], dict):
+                        raise ValueError("Invalid query or arguments")
+                    if case["expected_tool"] is not None and not case["expected_tool"]:
+                        raise ValueError("Missing tool name")
+                except Exception as exc:
+                    raise ValueError(f"{dataset_path}:{number}: {exc}") from exc
         if cases:
             return cases
+        raise ValueError("Empty evaluation dataset")
 
     return DEFAULT_BENCHMARK_DATA
 
@@ -276,6 +133,10 @@ def _parse_agent_response(res: Dict[str, Any]) -> Tuple[Optional[str], Dict[str,
     if not isinstance(res, dict):
         return None, {}, False
 
+    if res.get("success") is False or res.get("error"):
+        return None, {}, False
+    if len(res.get("results") or []) > 1 or len(res.get("function_calls") or []) > 1:
+        return None, {}, False
     # 1. results listesinden çıkarım
     results = res.get("results", [])
     if results and isinstance(results, list):
@@ -301,17 +162,17 @@ def _parse_agent_response(res: Dict[str, Any]) -> Tuple[Optional[str], Dict[str,
     if calls and isinstance(calls, list):
         c = calls[0]
         if isinstance(c, dict):
-            return c.get("name"), c.get("arguments", {}), True
+            return _parse_call(c)
+    if results or calls:
+        return None, {}, False
+    return None, {}, res.get("success") is True and res.get("type") != "call"
 
-    # 3. suppressed_calls listesinden çıkarım
-    suppressed = res.get("suppressed_calls", [])
-    if suppressed and isinstance(suppressed, list):
-        c = suppressed[0]
-        if isinstance(c, dict):
-            return c.get("name"), c.get("arguments", {}), True
 
-    # Araç çağrısı bulunamadı
-    return None, {}, bool(res.get("success", False))
+def _parse_call(call):
+    name, args = call.get("name"), call.get("arguments")
+    if not isinstance(name, str) or not name.strip() or not isinstance(args, dict):
+        return None, {}, False
+    return name, args, True
 
 
 def _query_ollama(
@@ -324,7 +185,7 @@ def _query_ollama(
     url = f"{host.rstrip('/')}/api/chat"
     payload = {
         "model": model,
-        "messages": [{"role": "user", "content": query}],
+        "messages": [{"role": "user", "content": query + '\nAraç gerekmiyorsa sadece {"name":null,"arguments":{}} döndür.'}],
         "stream": False,
         "options": {"temperature": 0.1},
     }
@@ -348,9 +209,9 @@ def _query_ollama(
             raw_json = match.group(1).strip() if match else content
 
             parsed = json.loads(raw_json)
-            pred_tool = parsed.get("name")
-            pred_args = parsed.get("arguments", {})
-            return pred_tool, pred_args, True, latency_ms
+            if parsed == {"name": None, "arguments": {}}:
+                return None, {}, True, latency_ms
+            return (*_parse_call(parsed), latency_ms)
     except Exception:
         latency_ms = (time.perf_counter() - t0) * 1000
         return None, {}, False, latency_ms
@@ -358,19 +219,14 @@ def _query_ollama(
 
 def _args_match(expected: Dict[str, Any], predicted: Dict[str, Any]) -> bool:
     """Argümanların anlamsal/içeriksel eşleşmesini kontrol eder."""
-    if not expected and not predicted:
-        return True
-    for k, exp_val in expected.items():
-        if k not in predicted:
-            return False
-        pred_val = predicted[k]
-        # Küçük harf ve boşluk normalizasyonu
-        if isinstance(exp_val, str) and isinstance(pred_val, str):
-            if exp_val.strip().lower() != pred_val.strip().lower():
-                # Kısmi eşleşme kontrolü (örn. "İstanbul için" vs "İstanbul")
-                if exp_val.strip().lower() not in pred_val.strip().lower() and pred_val.strip().lower() not in exp_val.strip().lower():
-                    return False
-        elif exp_val != pred_val:
+    if expected.keys() != predicted.keys():
+        return False
+    for key, value in expected.items():
+        actual = predicted[key]
+        if isinstance(value, str) and isinstance(actual, str):
+            if not actual.strip() or value.strip() != actual.strip():
+                return False
+        elif type(value) is not type(actual) or value != actual:
             return False
     return True
 
@@ -391,6 +247,13 @@ def run_benchmark(
         from . import agent as default_agent
         agent_instance = default_agent
         target_display = "Cactus Needle (On-Device Agent)"
+    elif target == "model":
+        from . import create_agent, get_weights_path
+        weights = get_weights_path()
+        if not weights:
+            raise FileNotFoundError("Needle-TR weights required for model evaluation")
+        agent_instance = create_agent(weights=weights, shortcuts=False)
+        target_display = "Needle-TR (model)"
     else:
         target_display = f"Ollama ({ollama_model})"
 
@@ -407,19 +270,20 @@ def run_benchmark(
         short_q = query if len(query) <= 35 else query[:32] + "..."
         print(f"\r      [{idx}/{total_test_count}] (%{pct:<3}) Test ediliyor: {short_q:<36}", end="", flush=True)
 
-        if expected_tool not in per_tool:
-            per_tool[expected_tool] = {
+        group = expected_tool or "no_tool"
+        if group not in per_tool:
+            per_tool[group] = {
                 "total": 0,
                 "tool_correct": 0,
                 "args_correct": 0,
                 "latencies": [],
             }
-        per_tool[expected_tool]["total"] += 1
+        per_tool[group]["total"] += 1
 
-        if target == "agent":
+        if target in ("agent", "model"):
             t0 = time.perf_counter()
             try:
-                res = agent_instance.run(query)
+                res = agent_instance.run(query, max_steps=0)
                 latency_ms = (time.perf_counter() - t0) * 1000
                 pred_tool, pred_args, valid = _parse_agent_response(res)
             except Exception as e:
@@ -431,14 +295,14 @@ def run_benchmark(
             )
             res = None
 
-        tool_ok = bool(pred_tool and pred_tool.lower() == expected_tool.lower())
+        tool_ok = valid and pred_tool == expected_tool
         args_ok = tool_ok and _args_match(expected_args, pred_args)
 
         if tool_ok:
-            per_tool[expected_tool]["tool_correct"] += 1
+            per_tool[group]["tool_correct"] += 1
         if args_ok:
-            per_tool[expected_tool]["args_correct"] += 1
-        per_tool[expected_tool]["latencies"].append(latency_ms)
+            per_tool[group]["args_correct"] += 1
+        per_tool[group]["latencies"].append(latency_ms)
 
         results.append(
             TestCaseResult(
@@ -455,7 +319,7 @@ def run_benchmark(
             )
         )
 
-    print(f"\r      [Tamamlandı] {total_test_count} test başarıyla tamamlandı!                   \n")
+    print(f"\r      [Tamamlandı] {total_test_count} test tamamlandı!                   \n")
 
     # Genel metrikler
     total = len(results)
@@ -496,7 +360,7 @@ def run_benchmark(
 
 def generate_benchmark_svg(summary: BenchmarkSummary, output_path: Path) -> Path:
     """Modern, şık ve karanlık temalı vektörel SVG performans kartı oluşturur."""
-    width = 820
+    width = 920
     tool_count = len(summary.per_tool_stats)
     height = 420 + max(0, (tool_count - 4) * 45)
 
@@ -541,7 +405,7 @@ def generate_benchmark_svg(summary: BenchmarkSummary, output_path: Path) -> Path
         "",
         "  <!-- Başlık ve Meta -->",
         '  <text x="32" y="44" class="title">⚡ Needle-TR Benchmark Raporu</text>',
-        f'  <text x="32" y="68" class="subtitle">Hedef: <tspan fill="#38bdf8" font-weight="600">{summary.target_name}</tspan> | Test Sayısı: {summary.total_tests} | Tarih: {summary.timestamp}</text>',
+        f'  <text x="32" y="68" class="subtitle">Hedef: <tspan fill="#38bdf8" font-weight="600">{escape(summary.target_name)}</tspan> | Test Sayısı: {summary.total_tests} | Tarih: {summary.timestamp}</text>',
         "",
         "  <!-- KPI Kartları -->",
     ]
@@ -588,12 +452,11 @@ def generate_benchmark_svg(summary: BenchmarkSummary, output_path: Path) -> Path
         bar_len = int((t_acc / 100.0) * max_bar_width)
 
         svg_lines.extend([
-            f'  <!-- Tool: {tool_name} -->',
-            f'  <text x="52" y="{item_y + 14}" class="tool-label">{tool_name}()</text>',
+            f'  <text x="52" y="{item_y + 14}" class="tool-label">{escape(tool_name)}</text>',
             f'  <!-- Background bar -->',
             f'  <rect x="220" y="{item_y}" width="{max_bar_width}" height="18" rx="9" fill="#1e293b" stroke="#334155" stroke-width="1" />',
             f'  <!-- Fill bar -->',
-            f'  <rect x="220" y="{item_y}" width="{max(bar_len, 6)}" height="18" rx="9" fill="url(#barGradCyan)" />',
+            f'  <rect x="220" y="{item_y}" width="{bar_len}" height="18" rx="9" fill="url(#barGradCyan)" />',
             f'  <!-- Percent & Details -->',
             f'  <text x="{220 + max_bar_width + 16}" y="{item_y + 14}" class="tool-stat"><tspan fill="#38bdf8" font-weight="700">%{t_acc:.1f}</tspan> (Araç) | <tspan fill="#818cf8">%{a_acc:.1f}</tspan> (Arg) | <tspan fill="#94a3b8">{stats["avg_latency_ms"]:.1f}ms</tspan></text>',
         ])
@@ -643,7 +506,7 @@ Latest benchmark results measured with the built-in `needle-tr benchmark` tool:
 | **Target Tested** | `{summary.target_name}` | Tested environment (Agent / Model) |
 | **Total Test Samples** | **{summary.total_tests}** | Number of Turkish test queries |
 | **Tool Selection Accuracy** | **%{summary.tool_accuracy:.1f}** ({summary.tool_correct_count}/{summary.total_tests}) | Correct tool selected rate |
-| **Argument Match Accuracy** | **%{summary.args_accuracy:.1f}** ({summary.args_correct_count}/{summary.total_tests}) | Exact/semantic parameter match rate |
+| **Argument Match Accuracy** | **%{summary.args_accuracy:.1f}** ({summary.args_correct_count}/{summary.total_tests}) | Exact parameter match rate |
 | **Valid Format Rate** | **%{summary.valid_format_rate:.1f}** ({summary.valid_format_count}/{summary.total_tests}) | Cleanly parsed structured output rate |
 | **Average Latency** | **{summary.avg_latency_ms:.1f} ms** | Min: {summary.min_latency_ms:.1f} ms, Max: {summary.max_latency_ms:.1f} ms |
 | **Last Updated** | `{summary.timestamp}` | Benchmark execution timestamp |
@@ -667,7 +530,7 @@ Latest benchmark results measured with the built-in `needle-tr benchmark` tool:
 | **Toplam Test Sorgusu** | **{summary.total_tests}** | Değerlendirilen Türkçe komut sayısı |
 | **Araç Seçim Doğruluğu** | **%{summary.tool_accuracy:.1f}** ({summary.tool_correct_count}/{summary.total_tests}) | Doğru fonksiyonu seçme başarısı |
 | **Argüman Doğruluğu** | **%{summary.args_accuracy:.1f}** ({summary.args_correct_count}/{summary.total_tests}) | Parametreleri eksiksiz ayrıştırma oranı |
-| **Geçerli Yanıt Oranı** | **%100.0** ({summary.valid_format_count}/{summary.total_tests}) | Hatasız parse edilen yapısal çıktı oranı |
+| **Geçerli Yanıt Oranı** | **%{summary.valid_format_rate:.1f}** ({summary.valid_format_count}/{summary.total_tests}) | Hatasız parse edilen yapısal çıktı oranı |
 | **Ortalama Gecikme (Latency)** | **{summary.avg_latency_ms:.1f} ms** | İstek başına ortalama yanıt süresi |
 | **Son Güncelleme** | `{summary.timestamp}` | Testin çalıştırıldığı zaman |
 

@@ -19,17 +19,15 @@ class _TurkishAgentProxy:
 
     def run(self, query: str, *args, **kwargs):
         normalized = query.strip()
-        weather_match = re.search(
-            r"\b([A-ZÇĞİÖŞÜ][a-zçğıöşü]+)(?:['’](?:da|de|ta|te)|\s+(?:da|de|ta|te))\b",
+        # Only shortcut simple requests with an explicit, capitalized city.
+        weather_match = re.fullmatch(
+            r"([A-ZÇĞİÖŞÜ][a-zçğıöşü]+)(?:['’](?:da|de|ta|te)| için)"
+            r" (?:güncel )?hava (?:nasıl|durumu nasıl|durumu nedir|bilgisini getirir misin)[?.!]*",
             normalized,
+        ) or re.fullmatch(
+            r"[Hh]ava durumu ([A-ZÇĞİÖŞÜ][a-zçğıöşü]+) nasıl[?.!]*", normalized
         )
-        if weather_match is None:
-            weather_match = re.search(
-                r"(?:hava|hava durumu).*?\b([A-ZÇĞİÖŞÜ][a-zçğıöşü]+)\b",
-                normalized,
-                flags=re.IGNORECASE,
-            )
-        if weather_match and "hava" in normalized.lower():
+        if weather_match:
             return {"results": [get_weather(weather_match.group(1))]}
 
         expression = re.sub(
@@ -83,6 +81,7 @@ def create_agent(
     weights: Optional[str] = None,
     stateless: bool = True,
     suppress_confidence_warning: bool = True,
+    shortcuts: bool = True,
     **kwargs,
 ) -> Any:
     """Needle 3 Türkçe ajanını başlatır.
@@ -106,22 +105,13 @@ def create_agent(
     selected_tools = tools if tools is not None else ACTIVE_TOOLS
     selected_weights = weights if weights is not None else get_weights_path()
 
-    if suppress_confidence_warning:
-        with warnings.catch_warnings():
+    with warnings.catch_warnings():
+        if suppress_confidence_warning:
             warnings.filterwarnings("ignore", message=".*these weights carry no confidence head.*")
-            return _TurkishAgentProxy(needle.Needle(
-                tools=selected_tools,
-                weights=selected_weights,
-                stateless=stateless,
-                **kwargs,
-            ))
-
-    return _TurkishAgentProxy(needle.Needle(
-        tools=selected_tools,
-        weights=selected_weights,
-        stateless=stateless,
-        **kwargs,
-    ))
+        model = needle.Needle(tools=selected_tools, weights=selected_weights, stateless=stateless, **kwargs)
+    if shortcuts and tools is None:
+        return _TurkishAgentProxy(model)
+    return model
 
 
 class _LazyAgent:

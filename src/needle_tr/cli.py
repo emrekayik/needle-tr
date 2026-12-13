@@ -52,7 +52,8 @@ def cmd_train(args):
         push_to_hub=args.push_to_hub,
         hub_repo=args.hub_repo,
     )
-    run_training(cfg, dry_run=args.dry_run)
+    if not run_training(cfg, dry_run=args.dry_run):
+        raise SystemExit(1)
 
 
 def cmd_build(args):
@@ -219,8 +220,8 @@ def main():
 
     # benchmark
     p_bench = subparsers.add_parser("benchmark", help="Doğruluk ve gecikme benchmark'ı çalıştırıp grafik üret")
-    p_bench.add_argument("--target", choices=["agent", "ollama"], default="agent", help="Test edilecek hedef (varsayılan: agent)")
-    p_bench.add_argument("--dataset", default="data/val.jsonl", help="Doğrulama veri seti dosya yolu")
+    p_bench.add_argument("--target", choices=["agent", "model", "ollama"], default="agent", help="Test edilecek hedef (varsayılan: agent)")
+    p_bench.add_argument("--dataset", default=None, help="Doğrulama veri seti dosya yolu")
     p_bench.add_argument("--suite", action="store_true", help="Yerleşik kapsamlı benchmark test paketini kullan")
     p_bench.add_argument("--ollama-model", default="needle-tr", help="Ollama model adı (target=ollama için)")
     p_bench.add_argument("--ollama-host", default="http://localhost:11434", help="Ollama API adresi")

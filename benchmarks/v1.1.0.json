@@ -1,0 +1,808 @@
+{
+  "target_name": "Needle-TR (model)",
+  "total_tests": 50,
+  "tool_correct_count": 35,
+  "tool_accuracy": 70.0,
+  "args_correct_count": 15,
+  "args_accuracy": 30.0,
+  "valid_format_count": 47,
+  "valid_format_rate": 94.0,
+  "avg_latency_ms": 116.19145503966138,
+  "min_latency_ms": 58.97649998951238,
+  "max_latency_ms": 263.42833299713675,
+  "per_tool_stats": {
+    "get_weather": {
+      "total": 10,
+      "tool_correct": 9,
+      "tool_accuracy": 90.0,
+      "args_correct": 5,
+      "args_accuracy": 50.0,
+      "avg_latency_ms": 134.66069169953698
+    },
+    "send_message": {
+      "total": 10,
+      "tool_correct": 6,
+      "tool_accuracy": 60.0,
+      "args_correct": 4,
+      "args_accuracy": 40.0,
+      "avg_latency_ms": 125.35590420302469
+    },
+    "set_alarm": {
+      "total": 10,
+      "tool_correct": 10,
+      "tool_accuracy": 100.0,
+      "args_correct": 2,
+      "args_accuracy": 20.0,
+      "avg_latency_ms": 110.9750207993784
+    },
+    "calculate": {
+      "total": 10,
+      "tool_correct": 10,
+      "tool_accuracy": 100.0,
+      "args_correct": 4,
+      "args_accuracy": 40.0,
+      "avg_latency_ms": 86.73416679812362
+    },
+    "no_tool": {
+      "total": 10,
+      "tool_correct": 0,
+      "tool_accuracy": 0.0,
+      "args_correct": 0,
+      "args_accuracy": 0.0,
+      "avg_latency_ms": 123.23149169824319
+    }
+  },
+  "timestamp": "2026-12-13 11:43:08",
+  "details": [
+    {
+      "query": "Eskişehir'e gideceğim, hava nasıl orada?",
+      "expected_tool": "get_weather",
+      "expected_args": {
+        "city": "Eskişehir"
+      },
+      "predicted_tool": "get_weather",
+      "predicted_args": {
+        "city": "Eskişehir"
+      },
+      "tool_correct": true,
+      "args_correct": true,
+      "valid_format": true,
+      "latency_ms": 97.74895799637306
+    },
+    {
+      "query": "Şu anda Rize'de yağış var mı?",
+      "expected_tool": "get_weather",
+      "expected_args": {
+        "city": "Rize"
+      },
+      "predicted_tool": "get_weather",
+      "predicted_args": {
+        "city": "Rize'de yağış var mı"
+      },
+      "tool_correct": true,
+      "args_correct": false,
+      "valid_format": true,
+      "latency_ms": 204.05945798847824
+    },
+    {
+      "query": "Ankara için güncel hava bilgisini getirir misin?",
+      "expected_tool": "get_weather",
+      "expected_args": {
+        "city": "Ankara"
+      },
+      "predicted_tool": null,
+      "predicted_args": {},
+      "tool_correct": false,
+      "args_correct": false,
+      "valid_format": false,
+      "latency_ms": 141.66479201230686
+    },
+    {
+      "query": "Mersin kaç derece şu an?",
+      "expected_tool": "get_weather",
+      "expected_args": {
+        "city": "Mersin"
+      },
+      "predicted_tool": "get_weather",
+      "predicted_args": {
+        "city": "Mersin"
+      },
+      "tool_correct": true,
+      "args_correct": true,
+      "valid_format": true,
+      "latency_ms": 81.30733399593737
+    },
+    {
+      "query": "Bana Sivas'ın havasını söyler misin?",
+      "expected_tool": "get_weather",
+      "expected_args": {
+        "city": "Sivas"
+      },
+      "predicted_tool": "get_weather",
+      "predicted_args": {
+        "city": "Bana Sivas'ın havasını söyler misin"
+      },
+      "tool_correct": true,
+      "args_correct": false,
+      "valid_format": true,
+      "latency_ms": 174.72816701047122
+    },
+    {
+      "query": "Hava durumu Ankara nasıl?",
+      "expected_tool": "get_weather",
+      "expected_args": {
+        "city": "Ankara"
+      },
+      "predicted_tool": "get_weather",
+      "predicted_args": {
+        "city": "Ankara"
+      },
+      "tool_correct": true,
+      "args_correct": true,
+      "valid_format": true,
+      "latency_ms": 70.34983299672604
+    },
+    {
+      "query": "Kars'ta dışarısı soğuk mu?",
+      "expected_tool": "get_weather",
+      "expected_args": {
+        "city": "Kars"
+      },
+      "predicted_tool": "get_weather",
+      "predicted_args": {
+        "city": "Kars'ta dışarısı soğuk"
+      },
+      "tool_correct": true,
+      "args_correct": false,
+      "valid_format": true,
+      "latency_ms": 164.89112499402836
+    },
+    {
+      "query": "Bugün Bursa'da hava açık mı acaba?",
+      "expected_tool": "get_weather",
+      "expected_args": {
+        "city": "Bursa"
+      },
+      "predicted_tool": "get_weather",
+      "predicted_args": {
+        "city": "Bursa"
+      },
+      "tool_correct": true,
+      "args_correct": true,
+      "valid_format": true,
+      "latency_ms": 135.82720900012646
+    },
+    {
+      "query": "Aydın için sıcaklık bilgisi lazım.",
+      "expected_tool": "get_weather",
+      "expected_args": {
+        "city": "Aydın"
+      },
+      "predicted_tool": "get_weather",
+      "predicted_args": {
+        "city": "Bilgisi"
+      },
+      "tool_correct": true,
+      "args_correct": false,
+      "valid_format": true,
+      "latency_ms": 179.71545799809974
+    },
+    {
+      "query": "Van'daki hava durumuna bir bak.",
+      "expected_tool": "get_weather",
+      "expected_args": {
+        "city": "Van"
+      },
+      "predicted_tool": "get_weather",
+      "predicted_args": {
+        "city": "Van"
+      },
+      "tool_correct": true,
+      "args_correct": true,
+      "valid_format": true,
+      "latency_ms": 96.31458300282247
+    },
+    {
+      "query": "Deniz'e 'Vapurdayım' diye yazabilir misin?",
+      "expected_tool": "send_message",
+      "expected_args": {
+        "recipient": "Deniz",
+        "message": "Vapurdayım"
+      },
+      "predicted_tool": "send_message",
+      "predicted_args": {
+        "recipient": "Deniz",
+        "message": "Vapurdayım"
+      },
+      "tool_correct": true,
+      "args_correct": true,
+      "valid_format": true,
+      "latency_ms": 109.78329200588632
+    },
+    {
+      "query": "Ece'ye mesaj at: Anahtar bende",
+      "expected_tool": "send_message",
+      "expected_args": {
+        "recipient": "Ece",
+        "message": "Anahtar bende"
+      },
+      "predicted_tool": "send_message",
+      "predicted_args": {
+        "recipient": "Anahtar",
+        "message": "Bende"
+      },
+      "tool_correct": true,
+      "args_correct": false,
+      "valid_format": true,
+      "latency_ms": 91.33175000897609
+    },
+    {
+      "query": "Okan'a 'Yoldayız' yaz lütfen.",
+      "expected_tool": "send_message",
+      "expected_args": {
+        "recipient": "Okan",
+        "message": "Yoldayız"
+      },
+      "predicted_tool": "calculate",
+      "predicted_args": {
+        "expression": "Yoldayız"
+      },
+      "tool_correct": false,
+      "args_correct": false,
+      "valid_format": true,
+      "latency_ms": 98.56683399993926
+    },
+    {
+      "query": "Can'a şu mesajı ilet: Beni bekleme",
+      "expected_tool": "send_message",
+      "expected_args": {
+        "recipient": "Can",
+        "message": "Beni bekleme"
+      },
+      "predicted_tool": "get_weather",
+      "predicted_args": {
+        "city": "Beni"
+      },
+      "tool_correct": false,
+      "args_correct": false,
+      "valid_format": true,
+      "latency_ms": 108.76620799535885
+    },
+    {
+      "query": "Annem'e 'Eve vardım' diye mesaj yolla.",
+      "expected_tool": "send_message",
+      "expected_args": {
+        "recipient": "Annem",
+        "message": "Eve vardım"
+      },
+      "predicted_tool": "set_alarm",
+      "predicted_args": {
+        "time": "diye mesaj yolla",
+        "label": "Eve vardım"
+      },
+      "tool_correct": false,
+      "args_correct": false,
+      "valid_format": true,
+      "latency_ms": 157.28787500120234
+    },
+    {
+      "query": "Selin'e 'Biletler hazır' mesajını gönderir misin?",
+      "expected_tool": "send_message",
+      "expected_args": {
+        "recipient": "Selin",
+        "message": "Biletler hazır"
+      },
+      "predicted_tool": "send_message",
+      "predicted_args": {
+        "recipient": "Selin",
+        "message": "Biletler hazır"
+      },
+      "tool_correct": true,
+      "args_correct": true,
+      "valid_format": true,
+      "latency_ms": 124.52712500817142
+    },
+    {
+      "query": "Mert'e yaz: Sonra ararım",
+      "expected_tool": "send_message",
+      "expected_args": {
+        "recipient": "Mert",
+        "message": "Sonra ararım"
+      },
+      "predicted_tool": "get_weather",
+      "predicted_args": {
+        "city": "Sonra ararım"
+      },
+      "tool_correct": false,
+      "args_correct": false,
+      "valid_format": true,
+      "latency_ms": 95.36050001042895
+    },
+    {
+      "query": "Seda'ya 'Çay demlendi' diye haber ver.",
+      "expected_tool": "send_message",
+      "expected_args": {
+        "recipient": "Seda",
+        "message": "Çay demlendi"
+      },
+      "predicted_tool": "send_message",
+      "predicted_args": {
+        "recipient": "Seda",
+        "message": "Çay demlendi"
+      },
+      "tool_correct": true,
+      "args_correct": true,
+      "valid_format": true,
+      "latency_ms": 100.93400000187103
+    },
+    {
+      "query": "Elif'e 'Dosya geldi mi?' mesajını at.",
+      "expected_tool": "send_message",
+      "expected_args": {
+        "recipient": "Elif",
+        "message": "Dosya geldi mi?"
+      },
+      "predicted_tool": "send_message",
+      "predicted_args": {
+        "recipient": "Elif",
+        "message": "Dosya geldi mi?"
+      },
+      "tool_correct": true,
+      "args_correct": true,
+      "valid_format": true,
+      "latency_ms": 103.57312500127591
+    },
+    {
+      "query": "Umut'a 'Saat beşte buluşalım' diye mesaj gönder.",
+      "expected_tool": "send_message",
+      "expected_args": {
+        "recipient": "Umut",
+        "message": "Saat beşte buluşalım"
+      },
+      "predicted_tool": "send_message",
+      "predicted_args": {
+        "recipient": "diye",
+        "message": "Saat beşte buluşalım"
+      },
+      "tool_correct": true,
+      "args_correct": false,
+      "valid_format": true,
+      "latency_ms": 263.42833299713675
+    },
+    {
+      "query": "Beni saat 06:17'de uyandırır mısın?",
+      "expected_tool": "set_alarm",
+      "expected_args": {
+        "time": "06:17"
+      },
+      "predicted_tool": "set_alarm",
+      "predicted_args": {
+        "time": "06:17"
+      },
+      "tool_correct": true,
+      "args_correct": true,
+      "valid_format": true,
+      "latency_ms": 115.08116699405946
+    },
+    {
+      "query": "Sabah 08:12'ye bir alarm koy.",
+      "expected_tool": "set_alarm",
+      "expected_args": {
+        "time": "08:12"
+      },
+      "predicted_tool": "set_alarm",
+      "predicted_args": {
+        "time": "08:12",
+        "label": "Bir alarm koy"
+      },
+      "tool_correct": true,
+      "args_correct": false,
+      "valid_format": true,
+      "latency_ms": 121.71245799981989
+    },
+    {
+      "query": "Alarmımı 13:47'ye ayarla lütfen.",
+      "expected_tool": "set_alarm",
+      "expected_args": {
+        "time": "13:47"
+      },
+      "predicted_tool": "set_alarm",
+      "predicted_args": {
+        "time": "13:47",
+        "label": "Ayarla lütfen"
+      },
+      "tool_correct": true,
+      "args_correct": false,
+      "valid_format": true,
+      "latency_ms": 114.4956249918323
+    },
+    {
+      "query": "Saat 17:55 olunca alarm çalsın.",
+      "expected_tool": "set_alarm",
+      "expected_args": {
+        "time": "17:55"
+      },
+      "predicted_tool": "set_alarm",
+      "predicted_args": {
+        "time": "17:55"
+      },
+      "tool_correct": true,
+      "args_correct": true,
+      "valid_format": true,
+      "latency_ms": 86.94666599330958
+    },
+    {
+      "query": "09:23'e alarm kurabilir misin?",
+      "expected_tool": "set_alarm",
+      "expected_args": {
+        "time": "09:23"
+      },
+      "predicted_tool": "set_alarm",
+      "predicted_args": {
+        "time": "09:23",
+        "label": "Kurabilir misin"
+      },
+      "tool_correct": true,
+      "args_correct": false,
+      "valid_format": true,
+      "latency_ms": 144.27050000813324
+    },
+    {
+      "query": "Gece 23:41 için bir alarm istiyorum.",
+      "expected_tool": "set_alarm",
+      "expected_args": {
+        "time": "23:41"
+      },
+      "predicted_tool": "set_alarm",
+      "predicted_args": {
+        "time": "23:41",
+        "label": "Bir alarm istiyorum"
+      },
+      "tool_correct": true,
+      "args_correct": false,
+      "valid_format": true,
+      "latency_ms": 108.29350000130944
+    },
+    {
+      "query": "Lütfen 05:52'de beni uyandır.",
+      "expected_tool": "set_alarm",
+      "expected_args": {
+        "time": "05:52"
+      },
+      "predicted_tool": "set_alarm",
+      "predicted_args": {
+        "time": "05:52",
+        "label": "De beni uyandır"
+      },
+      "tool_correct": true,
+      "args_correct": false,
+      "valid_format": true,
+      "latency_ms": 115.76162499841303
+    },
+    {
+      "query": "Bir alarm ekle, saati 11:37 olsun.",
+      "expected_tool": "set_alarm",
+      "expected_args": {
+        "time": "11:37"
+      },
+      "predicted_tool": "set_alarm",
+      "predicted_args": {
+        "time": "11:37",
+        "label": "Olsun"
+      },
+      "tool_correct": true,
+      "args_correct": false,
+      "valid_format": true,
+      "latency_ms": 80.51237500330899
+    },
+    {
+      "query": "14:09 için alarm lazım.",
+      "expected_tool": "set_alarm",
+      "expected_args": {
+        "time": "14:09"
+      },
+      "predicted_tool": "set_alarm",
+      "predicted_args": {
+        "time": "14:09",
+        "label": "Için alarm"
+      },
+      "tool_correct": true,
+      "args_correct": false,
+      "valid_format": true,
+      "latency_ms": 97.02312499575783
+    },
+    {
+      "query": "Saat 19:26'ya alarm koyar mısın?",
+      "expected_tool": "set_alarm",
+      "expected_args": {
+        "time": "19:26"
+      },
+      "predicted_tool": "set_alarm",
+      "predicted_args": {
+        "time": "19:26",
+        "label": "Koyar mısın"
+      },
+      "tool_correct": true,
+      "args_correct": false,
+      "valid_format": true,
+      "latency_ms": 125.65316700784024
+    },
+    {
+      "query": "73 + 28 toplamını bul.",
+      "expected_tool": "calculate",
+      "expected_args": {
+        "expression": "73 + 28"
+      },
+      "predicted_tool": "calculate",
+      "predicted_args": {
+        "expression": "73 + 28"
+      },
+      "tool_correct": true,
+      "args_correct": true,
+      "valid_format": true,
+      "latency_ms": 74.40691700321622
+    },
+    {
+      "query": "144 / 12 sonucunu ver.",
+      "expected_tool": "calculate",
+      "expected_args": {
+        "expression": "144 / 12"
+      },
+      "predicted_tool": "calculate",
+      "predicted_args": {
+        "expression": "144 / 12 sonucunu ver"
+      },
+      "tool_correct": true,
+      "args_correct": false,
+      "valid_format": true,
+      "latency_ms": 78.59987499250565
+    },
+    {
+      "query": "81 - 46 kaç yapıyor?",
+      "expected_tool": "calculate",
+      "expected_args": {
+        "expression": "81 - 46"
+      },
+      "predicted_tool": "calculate",
+      "predicted_args": {
+        "expression": "81 - 46 kaç yapıyor"
+      },
+      "tool_correct": true,
+      "args_correct": false,
+      "valid_format": true,
+      "latency_ms": 120.06966699846089
+    },
+    {
+      "query": "67 * 9 hesapla",
+      "expected_tool": "calculate",
+      "expected_args": {
+        "expression": "67 * 9"
+      },
+      "predicted_tool": "calculate",
+      "predicted_args": {
+        "expression": "67 * 9"
+      },
+      "tool_correct": true,
+      "args_correct": true,
+      "valid_format": true,
+      "latency_ms": 58.97649998951238
+    },
+    {
+      "query": "(18 + 7) * 6 kaç eder?",
+      "expected_tool": "calculate",
+      "expected_args": {
+        "expression": "(18 + 7) * 6"
+      },
+      "predicted_tool": "calculate",
+      "predicted_args": {
+        "expression": "18 + 7"
+      },
+      "tool_correct": true,
+      "args_correct": false,
+      "valid_format": true,
+      "latency_ms": 62.59000000136439
+    },
+    {
+      "query": "Lütfen 321 - 99 hesapla",
+      "expected_tool": "calculate",
+      "expected_args": {
+        "expression": "321 - 99"
+      },
+      "predicted_tool": "calculate",
+      "predicted_args": {
+        "expression": "321 - 99"
+      },
+      "tool_correct": true,
+      "args_correct": true,
+      "valid_format": true,
+      "latency_ms": 68.35091700486373
+    },
+    {
+      "query": "98 / 7 kaç eder?",
+      "expected_tool": "calculate",
+      "expected_args": {
+        "expression": "98 / 7"
+      },
+      "predicted_tool": "calculate",
+      "predicted_args": {
+        "expression": "98 / 7 kaç eder?"
+      },
+      "tool_correct": true,
+      "args_correct": false,
+      "valid_format": true,
+      "latency_ms": 85.91724999132566
+    },
+    {
+      "query": "Şunu hesapla: 47 * 13",
+      "expected_tool": "calculate",
+      "expected_args": {
+        "expression": "47 * 13"
+      },
+      "predicted_tool": "calculate",
+      "predicted_args": {
+        "expression": "47 * 13"
+      },
+      "tool_correct": true,
+      "args_correct": true,
+      "valid_format": true,
+      "latency_ms": 62.710291997063905
+    },
+    {
+      "query": "1200 + 57 işlemini yapar mısın?",
+      "expected_tool": "calculate",
+      "expected_args": {
+        "expression": "1200 + 57"
+      },
+      "predicted_tool": "calculate",
+      "predicted_args": {
+        "expression": "1200 + 57 işlemini yapar mısın"
+      },
+      "tool_correct": true,
+      "args_correct": false,
+      "valid_format": true,
+      "latency_ms": 151.95829200092703
+    },
+    {
+      "query": "92 - 17 sonucunu söyler misin?",
+      "expected_tool": "calculate",
+      "expected_args": {
+        "expression": "92 - 17"
+      },
+      "predicted_tool": "calculate",
+      "predicted_args": {
+        "expression": "92 - 17 sonucunu"
+      },
+      "tool_correct": true,
+      "args_correct": false,
+      "valid_format": true,
+      "latency_ms": 103.76195800199639
+    },
+    {
+      "query": "Alarmın tarihini anlatabilir misin?",
+      "expected_tool": null,
+      "expected_args": {},
+      "predicted_tool": "set_alarm",
+      "predicted_args": {
+        "time": "tarihini anlatabilir misin",
+        "label": "Tarihini anlatabilir misin"
+      },
+      "tool_correct": false,
+      "args_correct": false,
+      "valid_format": true,
+      "latency_ms": 151.1499170010211
+    },
+    {
+      "query": "Bugün hiç mesaj göndermek istemiyorum.",
+      "expected_tool": null,
+      "expected_args": {},
+      "predicted_tool": "calculate",
+      "predicted_args": {
+        "expression": "Bugün"
+      },
+      "tool_correct": false,
+      "args_correct": false,
+      "valid_format": true,
+      "latency_ms": 99.62412499589846
+    },
+    {
+      "query": "Hava sözcüğüyle bir cümle kur.",
+      "expected_tool": null,
+      "expected_args": {},
+      "predicted_tool": "get_weather",
+      "predicted_args": {
+        "city": "Hava sözcüğüyle bir cümle"
+      },
+      "tool_correct": false,
+      "args_correct": false,
+      "valid_format": true,
+      "latency_ms": 164.83512498962227
+    },
+    {
+      "query": "Bana kısa bir bilmece sor.",
+      "expected_tool": null,
+      "expected_args": {},
+      "predicted_tool": null,
+      "predicted_args": {},
+      "tool_correct": false,
+      "args_correct": false,
+      "valid_format": false,
+      "latency_ms": 118.84970900428016
+    },
+    {
+      "query": "Mesajımı henüz gönderme.",
+      "expected_tool": null,
+      "expected_args": {},
+      "predicted_tool": "calculate",
+      "predicted_args": {
+        "expression": "henüz gönderme"
+      },
+      "tool_correct": false,
+      "args_correct": false,
+      "valid_format": true,
+      "latency_ms": 103.8563750043977
+    },
+    {
+      "query": "Matematiği nasıl daha iyi öğrenirim?",
+      "expected_tool": null,
+      "expected_args": {},
+      "predicted_tool": null,
+      "predicted_args": {},
+      "tool_correct": false,
+      "args_correct": false,
+      "valid_format": false,
+      "latency_ms": 196.12658300320618
+    },
+    {
+      "query": "Ankara'nın eski adı nedir?",
+      "expected_tool": null,
+      "expected_args": {},
+      "predicted_tool": "get_weather",
+      "predicted_args": {
+        "city": "Ankara"
+      },
+      "tool_correct": false,
+      "args_correct": false,
+      "valid_format": true,
+      "latency_ms": 68.76399999600835
+    },
+    {
+      "query": "Yarın için alarm kurma.",
+      "expected_tool": null,
+      "expected_args": {},
+      "predicted_tool": "set_alarm",
+      "predicted_args": {
+        "time": "Yarın"
+      },
+      "tool_correct": false,
+      "args_correct": false,
+      "valid_format": true,
+      "latency_ms": 88.22054100164678
+    },
+    {
+      "query": "Hesap makinesi ne işe yarar?",
+      "expected_tool": null,
+      "expected_args": {},
+      "predicted_tool": "calculate",
+      "predicted_args": {
+        "expression": "Hesap makinesi ne işe yarar"
+      },
+      "tool_correct": false,
+      "args_correct": false,
+      "valid_format": true,
+      "latency_ms": 129.5034590002615
+    },
+    {
+      "query": "Görüşürüz, kendine iyi bak.",
+      "expected_tool": null,
+      "expected_args": {},
+      "predicted_tool": "get_weather",
+      "predicted_args": {
+        "city": "Kendine iyi"
+      },
+      "tool_correct": false,
+      "args_correct": false,
+      "valid_format": true,
+      "latency_ms": 111.3850829860894
+    }
+  ]
+}
