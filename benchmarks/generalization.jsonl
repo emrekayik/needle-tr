@@ -1,0 +1,40 @@
+{"query":"Çanakkale'de bugün hava ne durumda?","tool":"get_weather","arguments":{"city":"Çanakkale"}}
+{"query":"Artvin'de şemsiyeye gerek var mı, yağmur yağıyor mu?","tool":"get_weather","arguments":{"city":"Artvin"}}
+{"query":"Malatya için dereceler ne gösteriyor?","tool":"get_weather","arguments":{"city":"Malatya"}}
+{"query":"İzmit'in şu anki hava durumunu öğrenebilir miyim?","tool":"get_weather","arguments":{"city":"İzmit"}}
+{"query":"Dışarı çıkacağım, Trabzon'da hava sıcak mı?","tool":"get_weather","arguments":{"city":"Trabzon"}}
+{"query":"Manisa bugün kaç derece gösteriyor?","tool":"get_weather","arguments":{"city":"Manisa"}}
+{"query":"Hava raporunu açar mısın, şehir Erzurum.","tool":"get_weather","arguments":{"city":"Erzurum"}}
+{"query":"Burdur için hava bilgisini paylaş.","tool":"get_weather","arguments":{"city":"Burdur"}}
+{"query":"Aslı'ya 'Kargo geldi' mesajını yolla.","tool":"send_message","arguments":{"recipient":"Aslı","message":"Kargo geldi"}}
+{"query":"Volkan'a şunu yaz: Bugün evdeyim","tool":"send_message","arguments":{"recipient":"Volkan","message":"Bugün evdeyim"}}
+{"query":"İpek'e 'Başlayın' diye mesaj gönderir misin?","tool":"send_message","arguments":{"recipient":"İpek","message":"Başlayın"}}
+{"query":"Lütfen Bora'ya 'Köşedeyim' yaz.","tool":"send_message","arguments":{"recipient":"Bora","message":"Köşedeyim"}}
+{"query":"Eren'e mesaj geç: Oyun iptal","tool":"send_message","arguments":{"recipient":"Eren","message":"Oyun iptal"}}
+{"query":"Gül'e 'Kahve ister misin?' diye soran bir mesaj ilet.","tool":"send_message","arguments":{"recipient":"Gül","message":"Kahve ister misin?"}}
+{"query":"Banu'ya 'Durağa geldim' mesajını atar mısın?","tool":"send_message","arguments":{"recipient":"Banu","message":"Durağa geldim"}}
+{"query":"Sinan'a bir mesaj gönder: Akşam konuşuruz","tool":"send_message","arguments":{"recipient":"Sinan","message":"Akşam konuşuruz"}}
+{"query":"07:44'te çalacak bir alarm ayarla.","tool":"set_alarm","arguments":{"time":"07:44"}}
+{"query":"Saat 15:28 olduğunda uyandır beni.","tool":"set_alarm","arguments":{"time":"15:28"}}
+{"query":"04:21 için uyanma alarmı ekle, etiketi Tren olsun.","tool":"set_alarm","arguments":{"time":"04:21","label":"Tren"}}
+{"query":"Alarm saati olarak 22:33 seç.","tool":"set_alarm","arguments":{"time":"22:33"}}
+{"query":"11:56'ya alarm kur lütfen.","tool":"set_alarm","arguments":{"time":"11:56"}}
+{"query":"Yeni bir alarm istiyorum, 16:42'de çalsın.","tool":"set_alarm","arguments":{"time":"16:42"}}
+{"query":"Saat 18:36 için Pilates adlı bir alarm ekle.","tool":"set_alarm","arguments":{"time":"18:36","label":"Pilates"}}
+{"query":"Beni 09:58'de kaldırabilir misin?","tool":"set_alarm","arguments":{"time":"09:58"}}
+{"query":"986 - 54 işleminin cevabı kaç?","tool":"calculate","arguments":{"expression":"986 - 54"}}
+{"query":"Bana 62 * 32 kaç eder söyler misin?","tool":"calculate","arguments":{"expression":"62 * 32"}}
+{"query":"56 / 8 işlemini çöz.","tool":"calculate","arguments":{"expression":"56 / 8"}}
+{"query":"Hızlıca 459 + 283 hesapla.","tool":"calculate","arguments":{"expression":"459 + 283"}}
+{"query":"(12 + 8) / 4 işleminden ne çıkar?","tool":"calculate","arguments":{"expression":"(12 + 8) / 4"}}
+{"query":"16 * 75 çarpımını ver.","tool":"calculate","arguments":{"expression":"16 * 75"}}
+{"query":"Şunu çözer misin: 712 - 178","tool":"calculate","arguments":{"expression":"712 - 178"}}
+{"query":"175 + 65 kaç ediyor?","tool":"calculate","arguments":{"expression":"175 + 65"}}
+{"query":"Bölme işlemini çocuğuma nasıl öğretebilirim?","answers":[]}
+{"query":"Şimdilik kimseye bir şey gönderme lütfen.","answers":[]}
+{"query":"Bana Eskişehir'in tarihi hakkında bilgi ver.","answers":[]}
+{"query":"Uyandırma alarmı kurmana gerek kalmadı.","answers":[]}
+{"query":"Rüzgâr neden eser?","answers":[]}
+{"query":"Sohbet edelim mi biraz?","answers":[]}
+{"query":"Mesaj yazarken imla önemli mi?","answers":[]}
+{"query":"Hava durumu sunucusu olmak istiyorum.","answers":[]}

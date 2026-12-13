@@ -1,107 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 465" width="100%" height="100%">
-  <defs>
-    <!-- Arka plan ve kart gradyanları -->
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0f172a" />
-      <stop offset="100%" stop-color="#1e293b" />
-    </linearGradient>
-    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.8" />
-      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.9" />
-    </linearGradient>
-    <linearGradient id="barGradCyan" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38bdf8" />
-      <stop offset="100%" stop-color="#818cf8" />
-    </linearGradient>
-    <linearGradient id="barGradGreen" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#34d399" />
-      <stop offset="100%" stop-color="#10b981" />
-    </linearGradient>
-    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
-      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.4" />
-    </filter>
-  </defs>
-
-  <style>
-    .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 20px; font-weight: 700; fill: #f8fafc; }
-    .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; fill: #94a3b8; }
-    .kpi-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; fill: #94a3b8; font-weight: 600; }
-    .kpi-value { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 24px; font-weight: 800; }
-    .kpi-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; fill: #64748b; }
-    .section-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 600; fill: #cbd5e1; }
-    .tool-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace; font-size: 13px; fill: #e2e8f0; }
-    .tool-stat { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #94a3b8; }
-  </style>
-
-  <!-- Arka Plan -->
-  <rect width="920" height="465" rx="16" fill="url(#bgGrad)" stroke="#334155" stroke-width="1" />
-
-  <!-- Başlık ve Meta -->
-  <text x="32" y="44" class="title">⚡ Needle-TR Benchmark Raporu</text>
-  <text x="32" y="68" class="subtitle">Hedef: <tspan fill="#38bdf8" font-weight="600">Needle-TR (model)</tspan> | Test Sayısı: 50 | Tarih: 2026-12-13 11:43:08</text>
-
-  <!-- KPI Kartları -->
-  <g transform="translate(32, 96)" filter="url(#shadow)">
-    <rect width="175" height="86" rx="12" fill="url(#cardGrad)" stroke="#334155" stroke-width="1" />
-    <text x="14" y="24" class="kpi-title">Araç Doğruluğu</text>
-    <text x="14" y="54" class="kpi-value" fill="#38bdf8">%70.0</text>
-    <text x="14" y="72" class="kpi-sub">35/50 başarılı</text>
-  </g>
-  <g transform="translate(223, 96)" filter="url(#shadow)">
-    <rect width="175" height="86" rx="12" fill="url(#cardGrad)" stroke="#334155" stroke-width="1" />
-    <text x="14" y="24" class="kpi-title">Argüman Doğruluğu</text>
-    <text x="14" y="54" class="kpi-value" fill="#818cf8">%30.0</text>
-    <text x="14" y="72" class="kpi-sub">15/50 eşleşme</text>
-  </g>
-  <g transform="translate(414, 96)" filter="url(#shadow)">
-    <rect width="175" height="86" rx="12" fill="url(#cardGrad)" stroke="#334155" stroke-width="1" />
-    <text x="14" y="24" class="kpi-title">Geçerli Çağrı Oranı</text>
-    <text x="14" y="54" class="kpi-value" fill="#34d399">%94.0</text>
-    <text x="14" y="72" class="kpi-sub">47/50 parse edildi</text>
-  </g>
-  <g transform="translate(605, 96)" filter="url(#shadow)">
-    <rect width="175" height="86" rx="12" fill="url(#cardGrad)" stroke="#334155" stroke-width="1" />
-    <text x="14" y="24" class="kpi-title">Ortalama Gecikme</text>
-    <text x="14" y="54" class="kpi-value" fill="#f472b6">116.2 ms</text>
-    <text x="14" y="72" class="kpi-sub">min: 59.0 / max: 263.4</text>
-  </g>
-
-  <!-- Araç Bazında Başarım Dağılımı -->
-  <text x="32" y="226" class="section-title">📊 Araç Bazında Doğruluk Dağılımı</text>
-  <rect x="32" y="238" width="856" height="203" rx="12" fill="url(#cardGrad)" stroke="#334155" stroke-width="1" filter="url(#shadow)" />
-  <text x="52" y="284" class="tool-label">get_weather</text>
-  <!-- Background bar -->
-  <rect x="220" y="270" width="380" height="18" rx="9" fill="#1e293b" stroke="#334155" stroke-width="1" />
-  <!-- Fill bar -->
-  <rect x="220" y="270" width="342" height="18" rx="9" fill="url(#barGradCyan)" />
-  <!-- Percent & Details -->
-  <text x="616" y="284" class="tool-stat"><tspan fill="#38bdf8" font-weight="700">%90.0</tspan> (Araç) | <tspan fill="#818cf8">%50.0</tspan> (Arg) | <tspan fill="#94a3b8">134.7ms</tspan></text>
-  <text x="52" y="322" class="tool-label">send_message</text>
-  <!-- Background bar -->
-  <rect x="220" y="308" width="380" height="18" rx="9" fill="#1e293b" stroke="#334155" stroke-width="1" />
-  <!-- Fill bar -->
-  <rect x="220" y="308" width="228" height="18" rx="9" fill="url(#barGradCyan)" />
-  <!-- Percent & Details -->
-  <text x="616" y="322" class="tool-stat"><tspan fill="#38bdf8" font-weight="700">%60.0</tspan> (Araç) | <tspan fill="#818cf8">%40.0</tspan> (Arg) | <tspan fill="#94a3b8">125.4ms</tspan></text>
-  <text x="52" y="360" class="tool-label">set_alarm</text>
-  <!-- Background bar -->
-  <rect x="220" y="346" width="380" height="18" rx="9" fill="#1e293b" stroke="#334155" stroke-width="1" />
-  <!-- Fill bar -->
-  <rect x="220" y="346" width="380" height="18" rx="9" fill="url(#barGradCyan)" />
-  <!-- Percent & Details -->
-  <text x="616" y="360" class="tool-stat"><tspan fill="#38bdf8" font-weight="700">%100.0</tspan> (Araç) | <tspan fill="#818cf8">%20.0</tspan> (Arg) | <tspan fill="#94a3b8">111.0ms</tspan></text>
-  <text x="52" y="398" class="tool-label">calculate</text>
-  <!-- Background bar -->
-  <rect x="220" y="384" width="380" height="18" rx="9" fill="#1e293b" stroke="#334155" stroke-width="1" />
-  <!-- Fill bar -->
-  <rect x="220" y="384" width="380" height="18" rx="9" fill="url(#barGradCyan)" />
-  <!-- Percent & Details -->
-  <text x="616" y="398" class="tool-stat"><tspan fill="#38bdf8" font-weight="700">%100.0</tspan> (Araç) | <tspan fill="#818cf8">%40.0</tspan> (Arg) | <tspan fill="#94a3b8">86.7ms</tspan></text>
-  <text x="52" y="436" class="tool-label">no_tool</text>
-  <!-- Background bar -->
-  <rect x="220" y="422" width="380" height="18" rx="9" fill="#1e293b" stroke="#334155" stroke-width="1" />
-  <!-- Fill bar -->
-  <rect x="220" y="422" width="0" height="18" rx="9" fill="url(#barGradCyan)" />
-  <!-- Percent & Details -->
-  <text x="616" y="436" class="tool-stat"><tspan fill="#38bdf8" font-weight="700">%0.0</tspan> (Araç) | <tspan fill="#818cf8">%0.0</tspan> (Arg) | <tspan fill="#94a3b8">123.2ms</tspan></text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 344" width="820" height="344" role="img" aria-label="Needle-TR v1.1.0 ve v1.2.0 karşılaştırması">
+<rect width="820" height="344" rx="16" fill="#101c2c"/>
+<g font-family="Arial,sans-serif" fill="#f1f5f9">
+<text x="30" y="44" font-size="24" font-weight="bold">Needle-TR · 90 Türkçe sorgu</text>
+<text x="30" y="74" font-size="15" fill="#bacce0">İlk model kararı · 50 yerleşik ve 40 ek sorgu</text>
+<text x="584" y="45" font-size="16" fill="#bacce0">● v1.1.0</text>
+<text x="692" y="45" font-size="16" fill="#49dac3">● v1.2.0</text>
+<text x="30" y="130" font-size="17">Doğru araç kararı</text>
+<rect x="221" y="108" width="420" height="12" rx="6" fill="#263951"/><rect x="221" y="108" width="266.00" height="12" rx="6" fill="#bacce0"/><text x="659" y="120" font-size="15" fill="#bacce0">57/90  ·  %63.3</text>
+<rect x="221" y="132" width="420" height="12" rx="6" fill="#263951"/><rect x="221" y="132" width="317.33" height="12" rx="6" fill="#49dac3"/><text x="659" y="144" font-size="15" fill="#49dac3">68/90  ·  %75.6</text>
+<text x="30" y="208" font-size="17">Tam eşleşme</text>
+<rect x="221" y="186" width="420" height="12" rx="6" fill="#263951"/><rect x="221" y="186" width="102.67" height="12" rx="6" fill="#bacce0"/><text x="659" y="198" font-size="15" fill="#bacce0">22/90  ·  %24.4</text>
+<rect x="221" y="210" width="420" height="12" rx="6" fill="#263951"/><rect x="221" y="210" width="298.67" height="12" rx="6" fill="#49dac3"/><text x="659" y="222" font-size="15" fill="#49dac3">64/90  ·  %71.1</text>
+<text x="30" y="286" font-size="17">Araçtan kaçınma</text>
+<rect x="221" y="264" width="420" height="12" rx="6" fill="#263951"/><rect x="221" y="264" width="0.00" height="12" rx="6" fill="#bacce0"/><text x="659" y="276" font-size="15" fill="#bacce0">0/18  ·  %0.0</text>
+<rect x="221" y="288" width="420" height="12" rx="6" fill="#263951"/><rect x="221" y="288" width="210.00" height="12" rx="6" fill="#49dac3"/><text x="659" y="300" font-size="15" fill="#49dac3">9/18  ·  %50.0</text>
+</g></svg>

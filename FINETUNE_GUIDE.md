@@ -132,6 +132,101 @@ uv run needle-tr benchmark --target agent
 
 ---
 
+<a id="ozel-arac"></a>
+
+## Kendi aracınızı geliştirin
+
+Örnekte kullanıcı “Stok sorgula: Kalem” yazdığında model ürün adını çıkarır. Stok miktarını Python fonksiyonu katalogdan okur. Kendi uygulamanızda sözlüğü bir veritabanı sorgusuyla değiştirebilirsiniz. Yeni bir aracı denemek için modeli yeniden eğitmeniz gerekmez.
+
+### 1. Fonksiyonu tek başına deneyin
+
+[Örnek dosyada](examples/stok_sorgula.py) `stok_sorgula(urun: str)` tek bir ürün adı alır. Fonksiyonun adı araç adı, açıklaması modelin gördüğü açıklama, parametreleri de çağrının alanları olur. Varsayılan değeri olmayan parametreler zorunludur. Aynı ajandaki araçlara farklı isimler verin.
+
+Proje kökünde aşağıdaki Python kodunu çalıştırın. İlk iki adım model ağırlığı gerektirmez.
+
+```python
+from examples.stok_sorgula import stok_sorgula
+
+assert stok_sorgula("Kalem") == {"urun": "kalem", "adet": 12}
+assert stok_sorgula("Defter") == {"urun": "defter", "adet": 0}
+assert "hata" in stok_sorgula("Cetvel")
+```
+
+Stokta kalmayan ürün ile katalogda bulunmayan ürün ayrı sonuçlar döndürür. Kendi aracınızda da geçersiz girdileri ve boş sonuçları tanımlayın.
+
+### 2. Modelin göreceği şemayı inceleyin
+
+```bash
+uv run python examples/stok_sorgula.py --schema
+```
+
+Çıktıda `name` alanı `stok_sorgula`, `parameters.required` listesi `["urun"]` ve `urun` türü `string` olmalı. Şemayı Python içinde almak için `get_tools_schema([stok_sorgula])` kullanın.
+
+### 3. Aracı ajana bağlayın
+
+```python
+from examples.stok_sorgula import stok_sorgula, sorgula
+from needle_tr import create_agent
+from needle_tr.tools import ACTIVE_TOOLS
+
+ajan = create_agent(tools=[stok_sorgula])
+tahmin = ajan.run("Stok sorgula: Kalem", max_steps=0)
+print(tahmin["function_calls"])
+print(sorgula(ajan, "Defter stokta var mı?"))
+
+# Yerleşik araçları da kullanmak isterseniz bu listeyi verin.
+tum_araclar = [*ACTIVE_TOOLS, stok_sorgula]
+karma_ajan = create_agent(tools=tum_araclar)
+```
+
+`tools=` yalnızca bu ajan için geçerlidir. Hazır `needle_tr.agent` ve `needle-tr run` kendi araç listelerini kullanır. Özel liste verildiğinde yerleşik hava ve hesaplama kestirmeleri devreye girmez.
+
+`max_steps=0` araçları çalıştırmadan tahmini döndürür. Beklenen çağrı aşağıdaki gibidir.
+
+```json
+[{"name":"stok_sorgula","arguments":{"urun":"Kalem"}}]
+```
+
+Normal `ajan.run(soru)` çağrısı önerilen araçları otomatik çalıştırabilir. Örnekteki `sorgula` ise yalnızca tek bir çağrı, doğru araç adı ve beklenen parametreler geldiğinde fonksiyonu çağırır. Gerçek bir sipariş veya mesaj işleminde yetkiyi uygulamada kontrol edin, işlemin ayrıntılarını kullanıcıya gösterin ve onaylanan parametrelerle çalıştırın.
+
+### 4. Komut satırından sınayın
+
+```bash
+uv run python examples/stok_sorgula.py "Stok sorgula: Kalem"
+uv run python examples/stok_sorgula.py "Defter stokta var mı?"
+```
+
+Sırasıyla 12 ve 0 beklenir. Model boş liste, birden fazla çağrı veya yanlış ürün döndürebilir. Önce `function_calls` içeriğini inceleyin. Fonksiyon adı ve açıklamasını kullanıcıların sorgularındaki terimlerle eşleştirin. Araçları birlikte kullanacaksanız testleri tam listeyle tekrarlayın.
+
+### 5. Gerekirse özel eğitim verisi hazırlayın
+
+`generate-data` yerleşik dört araca ait şablonları kullanır. Yeni aracınız için JSONL dosyasına her sorgunun yanında aynı araç listesinin şemasını ve beklenen çağrıyı yazın. Aşağıdaki örnek dosya biçimini denemek içindir.
+
+```python
+import json
+from pathlib import Path
+from examples.stok_sorgula import stok_sorgula
+from needle_tr.tools import get_tools_schema
+
+sema = get_tools_schema([stok_sorgula])
+ornekler = [
+    ("Silgi kaç adet kaldı?", [{"name": "stok_sorgula", "arguments": {"urun": "Silgi"}}]),
+    ("Kalem kelimesini İngilizceye çevir.", []),
+]
+with Path("stok_ornekleri.jsonl").open("x", encoding="utf-8") as dosya:
+    for soru, cevap in ornekler:
+        satir = {"query": soru, "tools": sema, "answers": cevap, "reasoning": ""}
+        dosya.write(json.dumps(satir, ensure_ascii=False) + "\n")
+```
+
+```bash
+uv run needle-tr train --data stok_ornekleri.jsonl --dry-run
+```
+
+Negatif örnekte ürün adı geçse de kullanıcı stok sormuyor. Bu nedenle `answers` boş. Eğitimden önce farklı ürünler, ifade biçimleri ve konu dışı sorgular ekleyin. Test için ayrı sorgular saklayın. Eğitimden sonra yeni ağırlıkları `uv run python examples/stok_sorgula.py --weights models/needle3-tr.cact` ile deneyin.
+
+---
+
 ## 🦙 Ollama Entegrasyonu (Opsiyonel)
 
 Needle 3 modeli Ollama gerektirmez. Ancak Ollama tabanlı dağıtım istiyorsanız:

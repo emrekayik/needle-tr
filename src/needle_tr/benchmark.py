@@ -165,7 +165,11 @@ def _parse_agent_response(res: Dict[str, Any]) -> Tuple[Optional[str], Dict[str,
             return _parse_call(c)
     if results or calls:
         return None, {}, False
-    return None, {}, res.get("success") is True and res.get("type") != "call"
+    # Needle 3 represents a decoded [] as a successful call with an explicit
+    # empty function_calls array. Missing or malformed arrays are not abstentions.
+    if res.get("type") == "call":
+        return None, {}, res.get("success") is True and res.get("function_calls") == [] and not res.get("suppressed_calls")
+    return None, {}, res.get("success") is True
 
 
 def _parse_call(call):

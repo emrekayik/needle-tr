@@ -143,45 +143,52 @@ Or run the pre-configured CLI agent:
 uv run needle-agent
 ```
 
+### Add your own tool
+
+Define a typed Python function with a short docstring. Pass it to `create_agent` and inspect the proposed calls before running any tool.
+
+```python
+from needle_tr import create_agent
+
+def stok_sorgula(urun: str) -> dict:
+    """Ürünün stokta kaç adet kaldığını sorgular."""
+    stok = {"kalem": 12, "defter": 0}
+    return {"urun": urun, "adet": stok.get(urun.strip().lower())}
+
+ajan = create_agent(tools=[stok_sorgula])
+print(ajan.run("Stok sorgula: Kalem", max_steps=0)["function_calls"])
+```
+
+Passing `tools` replaces the default list. Use `tools=[*ACTIVE_TOOLS, stok_sorgula]` to keep the built-ins after importing `ACTIVE_TOOLS` from `needle_tr.tools`. Run the [complete example](https://github.com/emrekayik/needle-tr/blob/v1.2.0/examples/stok_sorgula.py) from the repository root.
+
+```bash
+uv run python examples/stok_sorgula.py --schema
+uv run python examples/stok_sorgula.py "Stok sorgula: Kalem"
+```
+
 ---
 
 <a id="benchmark"></a>
 
-[Per-query results](benchmarks/v1.1.0.json) for the second run. Exact matches varied from 17/50 to 15/50 across two runs. Neither run correctly abstained on any of the ten negative examples. Review calls before connecting external services.
-
-The 50 handwritten queries have no exact overlap with `data/needle_train.jsonl`. Each category has ten cases. The score includes abstentions. Arguments require identical keys and values after trimming outer whitespace. The previous 210 queries overlapped the training file. The scores are not comparable. Measurements used macOS arm64 and cactus-needle 3.0.5.
-
 <!-- BENCHMARK_START -->
-### 📊 Benchmark & Evaluation Results
+### Benchmark results
 
-Latest benchmark results measured with the built-in `needle-tr benchmark` tool:
+![Model comparison](https://raw.githubusercontent.com/emrekayik/needle-tr/v1.2.0/benchmark_results.svg)
 
-![Needle-TR Benchmark Results](https://raw.githubusercontent.com/emrekayik/needle-tr/main/benchmark_results.svg)
+| First model decision | v1.1.0 | v1.2.0 |
+| --- | ---: | ---: |
+| Correct tool or abstention | 57/90 (63.3%) | 68/90 (75.6%) |
+| Exact match including arguments | 22/90 (24.4%) | 64/90 (71.1%) |
+| Correct abstention | 0/18 | 9/18 |
 
-| Metric | Value | Description |
-| :--- | :--- | :--- |
-| **Target Tested** | `Needle-TR (model)` | Tested environment (Agent / Model) |
-| **Total Test Samples** | **50** | Number of Turkish test queries |
-| **Tool Selection Accuracy** | **%70.0** (35/50) | Correct tool selected rate |
-| **Argument Match Accuracy** | **%30.0** (15/50) | Exact parameter match rate |
-| **Valid Format Rate** | **%94.0** (47/50) | Cleanly parsed structured output rate |
-| **Average Latency** | **116.2 ms** | Min: 59.0 ms, Max: 263.4 ms |
-| **Last Updated** | `2026-12-13 11:43:08` | Benchmark execution timestamp |
-
-| Tool | Tool Accuracy | Argument Match | Samples | Average Latency |
-| :--- | :---: | :---: | :---: | :---: |
-| `get_weather` | %90.0 | %50.0 | 10 | 134.7 ms |
-| `send_message` | %60.0 | %40.0 | 10 | 125.4 ms |
-| `set_alarm` | %100.0 | %20.0 | 10 | 111.0 ms |
-| `calculate` | %100.0 | %40.0 | 10 | 86.7 ms |
-| `no_tool` | %0.0 | %0.0 | 10 | 123.2 ms |
+Both models were rescored with shortcuts disabled. The 50 built-in and 40 additional queries were used for model selection. Weather tool selection fell from 14/18 to 11/18. Check proposed calls before performing real actions. [Methods](https://github.com/emrekayik/needle-tr/blob/v1.2.0/benchmarks/TRAINING.md) · [Predictions](https://github.com/emrekayik/needle-tr/blob/v1.2.0/benchmarks/tr-v3.json) · [Weights](https://huggingface.co/emrekayik/needle-tr/tree/v1.2.0)
 <!-- BENCHMARK_END -->
 
 ---
 
 ### 📚 Detailed Documentation
 
-For step-by-step training architecture and dataset formatting, see [FINETUNE_GUIDE.md](FINETUNE_GUIDE.md).
+For step-by-step training architecture and dataset formatting, see [FINETUNE_GUIDE.md](https://github.com/emrekayik/needle-tr/blob/v1.2.0/FINETUNE_GUIDE.md).
 
 ---
 
@@ -327,43 +334,50 @@ Hazır terminal ajanıyla denemek için:
 uv run needle-agent
 ```
 
+### Kendi aracınızı ekleyin
+
+Parametre türlerini ve aracın görevini belirten kısa bir açıklama yazın. Fonksiyonu `create_agent` ile kaydedin. Önce modelin hangi çağrıyı önerdiğini inceleyin.
+
+```python
+from needle_tr import create_agent
+
+def stok_sorgula(urun: str) -> dict:
+    """Ürünün stokta kaç adet kaldığını sorgular."""
+    stok = {"kalem": 12, "defter": 0}
+    return {"urun": urun, "adet": stok.get(urun.strip().lower())}
+
+ajan = create_agent(tools=[stok_sorgula])
+print(ajan.run("Stok sorgula: Kalem", max_steps=0)["function_calls"])
+```
+
+Verdiğiniz liste varsayılan araçların yerini alır. [Adım adım rehber](https://github.com/emrekayik/needle-tr/blob/v1.2.0/FINETUNE_GUIDE.md#ozel-arac) şema oluşturmayı, mevcut araçları korumayı ve eğitim örneği hazırlamayı gösterir. [Çalışan örneği](https://github.com/emrekayik/needle-tr/blob/v1.2.0/examples/stok_sorgula.py) proje kökünde deneyebilirsiniz.
+
+```bash
+uv run python examples/stok_sorgula.py --schema
+uv run python examples/stok_sorgula.py "Stok sorgula: Kalem"
+```
+
 ---
 
-[İkinci koşunun sorgu bazında sonuçları](benchmarks/v1.1.0.json) rapora eklendi. İki koşuda tam eşleşme sırasıyla 17/50 ve 15/50 oldu. İki koşuda da model on negatif örneğin hiçbirinde doğru karar veremedi. Harici servislere bağlamadan önce çağrıları doğrulayın.
-
-Elle yazılan 50 sorgunun hiçbiri `data/needle_train.jsonl` içinde birebir yer almıyor. Her grupta on örnek var. Araç çağırmama kararı da puana dahil. Argümanların anahtarları ve değerleri, baştaki ve sondaki boşluklar temizlendikten sonra tam eşleşmeli. Önceki 210 soru eğitim dosyasıyla çakıştığı için sonuçlar karşılaştırılamaz. Ölçüm macOS arm64 ve cactus-needle 3.0.5 ile yapıldı.
-
 <!-- BENCHMARK_TR_START -->
-### 📊 Benchmark (Başarım Testi) Sonuçları
+### Model karşılaştırması
 
-`needle-tr benchmark` aracıyla otomatik üretilen son performans raporu:
+![Model karşılaştırması](https://raw.githubusercontent.com/emrekayik/needle-tr/v1.2.0/benchmark_results.svg)
 
-![Needle-TR Benchmark Sonuçları](https://raw.githubusercontent.com/emrekayik/needle-tr/main/benchmark_results.svg)
+| İlk model kararı | v1.1.0 | v1.2.0 |
+| --- | ---: | ---: |
+| Doğru araç veya çağrıdan kaçınma | 57/90 (%63,3) | 68/90 (%75,6) |
+| Argümanlar dahil tam eşleşme | 22/90 (%24,4) | 64/90 (%71,1) |
+| Gereksiz çağrıdan kaçınma | 0/18 | 9/18 |
 
-| Metrik | Değer | Açıklama |
-| :--- | :--- | :--- |
-| **Test Edilen Hedef** | `Needle-TR (model)` | Test edilen ortam / ajan modeli |
-| **Toplam Test Sorgusu** | **50** | Değerlendirilen Türkçe komut sayısı |
-| **Araç Seçim Doğruluğu** | **%70.0** (35/50) | Doğru fonksiyonu seçme başarısı |
-| **Argüman Doğruluğu** | **%30.0** (15/50) | Parametreleri eksiksiz ayrıştırma oranı |
-| **Geçerli Yanıt Oranı** | **%94.0** (47/50) | Hatasız parse edilen yapısal çıktı oranı |
-| **Ortalama Gecikme (Latency)** | **116.2 ms** | İstek başına ortalama yanıt süresi |
-| **Son Güncelleme** | `2026-12-13 11:43:08` | Testin çalıştırıldığı zaman |
-
-| Araç (`Tool`) | Araç Doğruluğu | Argüman Eşleşmesi | Test Sayısı | Ortalama Gecikme |
-| :--- | :---: | :---: | :---: | :---: |
-| `get_weather` | %90.0 | %50.0 | 10 | 134.7 ms |
-| `send_message` | %60.0 | %40.0 | 10 | 125.4 ms |
-| `set_alarm` | %100.0 | %20.0 | 10 | 111.0 ms |
-| `calculate` | %100.0 | %40.0 | 10 | 86.7 ms |
-| `no_tool` | %0.0 | %0.0 | 10 | 123.2 ms |
+İki modeli de kestirmeler kapalıyken yeniden ölçtük. Model seçiminde 50 yerleşik ve 40 ek sorguyu kullandık. Hava durumu aracı seçiminde başarı 14/18’den 11/18’e düştü. Gerçek işlemlerden önce çağrıları doğrulayın. [Yöntem](https://github.com/emrekayik/needle-tr/blob/v1.2.0/benchmarks/TRAINING.md) · [Tahminler](https://github.com/emrekayik/needle-tr/blob/v1.2.0/benchmarks/tr-v3.json) · [Ağırlıklar](https://huggingface.co/emrekayik/needle-tr/tree/v1.2.0)
 <!-- BENCHMARK_TR_END -->
 
 ---
 
 ### 📚 Detaylı Rehber
 
-Model eğitimi mimarisi, veri formatları ve hiperparametreler için [FINETUNE_GUIDE.md](FINETUNE_GUIDE.md) dokümanını inceleyebilirsiniz.
+Model eğitimi mimarisi, veri formatları ve hiperparametreler için [FINETUNE_GUIDE.md](https://github.com/emrekayik/needle-tr/blob/v1.2.0/FINETUNE_GUIDE.md) dokümanını inceleyebilirsiniz.
 
 ---
 

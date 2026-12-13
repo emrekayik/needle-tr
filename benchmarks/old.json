@@ -1,0 +1,1278 @@
+{
+  "sha256": "2d3e8e861fae1d53ffa8b2ffc599401d0a2bf63f3d25ace4708a0c9358ec1100",
+  "cactus-needle": "3.0.5",
+  "suite": {
+    "total": 50,
+    "tool_correct": 35,
+    "args_correct": 16,
+    "valid": 47,
+    "details": [
+      {
+        "query": "Eskişehir'e gideceğim, hava nasıl orada?",
+        "expected_tool": "get_weather",
+        "expected_args": {
+          "city": "Eskişehir"
+        },
+        "predicted_tool": "get_weather",
+        "predicted_args": {
+          "city": "Eskişehir"
+        },
+        "tool_correct": true,
+        "args_correct": true,
+        "valid_format": true
+      },
+      {
+        "query": "Şu anda Rize'de yağış var mı?",
+        "expected_tool": "get_weather",
+        "expected_args": {
+          "city": "Rize"
+        },
+        "predicted_tool": "get_weather",
+        "predicted_args": {
+          "city": "Rize'de yağış var mı"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Ankara için güncel hava bilgisini getirir misin?",
+        "expected_tool": "get_weather",
+        "expected_args": {
+          "city": "Ankara"
+        },
+        "predicted_tool": null,
+        "predicted_args": {},
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": false
+      },
+      {
+        "query": "Mersin kaç derece şu an?",
+        "expected_tool": "get_weather",
+        "expected_args": {
+          "city": "Mersin"
+        },
+        "predicted_tool": "get_weather",
+        "predicted_args": {
+          "city": "Mersin"
+        },
+        "tool_correct": true,
+        "args_correct": true,
+        "valid_format": true
+      },
+      {
+        "query": "Bana Sivas'ın havasını söyler misin?",
+        "expected_tool": "get_weather",
+        "expected_args": {
+          "city": "Sivas"
+        },
+        "predicted_tool": "get_weather",
+        "predicted_args": {
+          "city": "Bana Sivas'ın havasını söyler misin"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Hava durumu Ankara nasıl?",
+        "expected_tool": "get_weather",
+        "expected_args": {
+          "city": "Ankara"
+        },
+        "predicted_tool": "get_weather",
+        "predicted_args": {
+          "city": "Ankara"
+        },
+        "tool_correct": true,
+        "args_correct": true,
+        "valid_format": true
+      },
+      {
+        "query": "Kars'ta dışarısı soğuk mu?",
+        "expected_tool": "get_weather",
+        "expected_args": {
+          "city": "Kars"
+        },
+        "predicted_tool": "get_weather",
+        "predicted_args": {
+          "city": "Kars"
+        },
+        "tool_correct": true,
+        "args_correct": true,
+        "valid_format": true
+      },
+      {
+        "query": "Bugün Bursa'da hava açık mı acaba?",
+        "expected_tool": "get_weather",
+        "expected_args": {
+          "city": "Bursa"
+        },
+        "predicted_tool": "get_weather",
+        "predicted_args": {
+          "city": "Bursa"
+        },
+        "tool_correct": true,
+        "args_correct": true,
+        "valid_format": true
+      },
+      {
+        "query": "Aydın için sıcaklık bilgisi lazım.",
+        "expected_tool": "get_weather",
+        "expected_args": {
+          "city": "Aydın"
+        },
+        "predicted_tool": "get_weather",
+        "predicted_args": {
+          "city": "Bilgisi"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Van'daki hava durumuna bir bak.",
+        "expected_tool": "get_weather",
+        "expected_args": {
+          "city": "Van"
+        },
+        "predicted_tool": "get_weather",
+        "predicted_args": {
+          "city": "Van"
+        },
+        "tool_correct": true,
+        "args_correct": true,
+        "valid_format": true
+      },
+      {
+        "query": "Deniz'e 'Vapurdayım' diye yazabilir misin?",
+        "expected_tool": "send_message",
+        "expected_args": {
+          "recipient": "Deniz",
+          "message": "Vapurdayım"
+        },
+        "predicted_tool": "send_message",
+        "predicted_args": {
+          "recipient": "Deniz",
+          "message": "Vapurdayım"
+        },
+        "tool_correct": true,
+        "args_correct": true,
+        "valid_format": true
+      },
+      {
+        "query": "Ece'ye mesaj at: Anahtar bende",
+        "expected_tool": "send_message",
+        "expected_args": {
+          "recipient": "Ece",
+          "message": "Anahtar bende"
+        },
+        "predicted_tool": "send_message",
+        "predicted_args": {
+          "recipient": "Anahtar",
+          "message": "Bende"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Okan'a 'Yoldayız' yaz lütfen.",
+        "expected_tool": "send_message",
+        "expected_args": {
+          "recipient": "Okan",
+          "message": "Yoldayız"
+        },
+        "predicted_tool": "calculate",
+        "predicted_args": {
+          "expression": "Yoldayız"
+        },
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Can'a şu mesajı ilet: Beni bekleme",
+        "expected_tool": "send_message",
+        "expected_args": {
+          "recipient": "Can",
+          "message": "Beni bekleme"
+        },
+        "predicted_tool": "get_weather",
+        "predicted_args": {
+          "city": "Beni"
+        },
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Annem'e 'Eve vardım' diye mesaj yolla.",
+        "expected_tool": "send_message",
+        "expected_args": {
+          "recipient": "Annem",
+          "message": "Eve vardım"
+        },
+        "predicted_tool": "set_alarm",
+        "predicted_args": {
+          "time": "diye mesaj yolla",
+          "label": "Eve vardım"
+        },
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Selin'e 'Biletler hazır' mesajını gönderir misin?",
+        "expected_tool": "send_message",
+        "expected_args": {
+          "recipient": "Selin",
+          "message": "Biletler hazır"
+        },
+        "predicted_tool": "send_message",
+        "predicted_args": {
+          "recipient": "Selin",
+          "message": "Biletler hazır"
+        },
+        "tool_correct": true,
+        "args_correct": true,
+        "valid_format": true
+      },
+      {
+        "query": "Mert'e yaz: Sonra ararım",
+        "expected_tool": "send_message",
+        "expected_args": {
+          "recipient": "Mert",
+          "message": "Sonra ararım"
+        },
+        "predicted_tool": "get_weather",
+        "predicted_args": {
+          "city": "Sonra ararım"
+        },
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Seda'ya 'Çay demlendi' diye haber ver.",
+        "expected_tool": "send_message",
+        "expected_args": {
+          "recipient": "Seda",
+          "message": "Çay demlendi"
+        },
+        "predicted_tool": "send_message",
+        "predicted_args": {
+          "recipient": "Seda",
+          "message": "Çay demlendi"
+        },
+        "tool_correct": true,
+        "args_correct": true,
+        "valid_format": true
+      },
+      {
+        "query": "Elif'e 'Dosya geldi mi?' mesajını at.",
+        "expected_tool": "send_message",
+        "expected_args": {
+          "recipient": "Elif",
+          "message": "Dosya geldi mi?"
+        },
+        "predicted_tool": "send_message",
+        "predicted_args": {
+          "recipient": "Elif",
+          "message": "Dosya geldi mi?"
+        },
+        "tool_correct": true,
+        "args_correct": true,
+        "valid_format": true
+      },
+      {
+        "query": "Umut'a 'Saat beşte buluşalım' diye mesaj gönder.",
+        "expected_tool": "send_message",
+        "expected_args": {
+          "recipient": "Umut",
+          "message": "Saat beşte buluşalım"
+        },
+        "predicted_tool": "send_message",
+        "predicted_args": {
+          "recipient": "diye",
+          "message": "Saat beşte buluşalım"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Beni saat 06:17'de uyandırır mısın?",
+        "expected_tool": "set_alarm",
+        "expected_args": {
+          "time": "06:17"
+        },
+        "predicted_tool": "set_alarm",
+        "predicted_args": {
+          "time": "06:17"
+        },
+        "tool_correct": true,
+        "args_correct": true,
+        "valid_format": true
+      },
+      {
+        "query": "Sabah 08:12'ye bir alarm koy.",
+        "expected_tool": "set_alarm",
+        "expected_args": {
+          "time": "08:12"
+        },
+        "predicted_tool": "set_alarm",
+        "predicted_args": {
+          "time": "08:12",
+          "label": "Bir alarm koy"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Alarmımı 13:47'ye ayarla lütfen.",
+        "expected_tool": "set_alarm",
+        "expected_args": {
+          "time": "13:47"
+        },
+        "predicted_tool": "set_alarm",
+        "predicted_args": {
+          "time": "13:47",
+          "label": "Ayarla lütfen"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Saat 17:55 olunca alarm çalsın.",
+        "expected_tool": "set_alarm",
+        "expected_args": {
+          "time": "17:55"
+        },
+        "predicted_tool": "set_alarm",
+        "predicted_args": {
+          "time": "17:55"
+        },
+        "tool_correct": true,
+        "args_correct": true,
+        "valid_format": true
+      },
+      {
+        "query": "09:23'e alarm kurabilir misin?",
+        "expected_tool": "set_alarm",
+        "expected_args": {
+          "time": "09:23"
+        },
+        "predicted_tool": "set_alarm",
+        "predicted_args": {
+          "time": "09:23",
+          "label": "Kurabilir misin"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Gece 23:41 için bir alarm istiyorum.",
+        "expected_tool": "set_alarm",
+        "expected_args": {
+          "time": "23:41"
+        },
+        "predicted_tool": "set_alarm",
+        "predicted_args": {
+          "time": "23:41",
+          "label": "Bir alarm istiyorum"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Lütfen 05:52'de beni uyandır.",
+        "expected_tool": "set_alarm",
+        "expected_args": {
+          "time": "05:52"
+        },
+        "predicted_tool": "set_alarm",
+        "predicted_args": {
+          "time": "05:52",
+          "label": "De beni uyandır"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Bir alarm ekle, saati 11:37 olsun.",
+        "expected_tool": "set_alarm",
+        "expected_args": {
+          "time": "11:37"
+        },
+        "predicted_tool": "set_alarm",
+        "predicted_args": {
+          "time": "11:37",
+          "label": "Olsun"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "14:09 için alarm lazım.",
+        "expected_tool": "set_alarm",
+        "expected_args": {
+          "time": "14:09"
+        },
+        "predicted_tool": "set_alarm",
+        "predicted_args": {
+          "time": "14:09",
+          "label": "Için alarm"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Saat 19:26'ya alarm koyar mısın?",
+        "expected_tool": "set_alarm",
+        "expected_args": {
+          "time": "19:26"
+        },
+        "predicted_tool": "set_alarm",
+        "predicted_args": {
+          "time": "19:26",
+          "label": "Koyar mısın"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "73 + 28 toplamını bul.",
+        "expected_tool": "calculate",
+        "expected_args": {
+          "expression": "73 + 28"
+        },
+        "predicted_tool": "calculate",
+        "predicted_args": {
+          "expression": "73 + 28"
+        },
+        "tool_correct": true,
+        "args_correct": true,
+        "valid_format": true
+      },
+      {
+        "query": "144 / 12 sonucunu ver.",
+        "expected_tool": "calculate",
+        "expected_args": {
+          "expression": "144 / 12"
+        },
+        "predicted_tool": "calculate",
+        "predicted_args": {
+          "expression": "144 / 12 sonucunu ver"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "81 - 46 kaç yapıyor?",
+        "expected_tool": "calculate",
+        "expected_args": {
+          "expression": "81 - 46"
+        },
+        "predicted_tool": "calculate",
+        "predicted_args": {
+          "expression": "81 - 46 kaç yapıyor"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "67 * 9 hesapla",
+        "expected_tool": "calculate",
+        "expected_args": {
+          "expression": "67 * 9"
+        },
+        "predicted_tool": "calculate",
+        "predicted_args": {
+          "expression": "67 * 9"
+        },
+        "tool_correct": true,
+        "args_correct": true,
+        "valid_format": true
+      },
+      {
+        "query": "(18 + 7) * 6 kaç eder?",
+        "expected_tool": "calculate",
+        "expected_args": {
+          "expression": "(18 + 7) * 6"
+        },
+        "predicted_tool": "calculate",
+        "predicted_args": {
+          "expression": "18 + 7"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Lütfen 321 - 99 hesapla",
+        "expected_tool": "calculate",
+        "expected_args": {
+          "expression": "321 - 99"
+        },
+        "predicted_tool": "calculate",
+        "predicted_args": {
+          "expression": "321 - 99"
+        },
+        "tool_correct": true,
+        "args_correct": true,
+        "valid_format": true
+      },
+      {
+        "query": "98 / 7 kaç eder?",
+        "expected_tool": "calculate",
+        "expected_args": {
+          "expression": "98 / 7"
+        },
+        "predicted_tool": "calculate",
+        "predicted_args": {
+          "expression": "98 / 7 kaç eder?"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Şunu hesapla: 47 * 13",
+        "expected_tool": "calculate",
+        "expected_args": {
+          "expression": "47 * 13"
+        },
+        "predicted_tool": "calculate",
+        "predicted_args": {
+          "expression": "47 * 13"
+        },
+        "tool_correct": true,
+        "args_correct": true,
+        "valid_format": true
+      },
+      {
+        "query": "1200 + 57 işlemini yapar mısın?",
+        "expected_tool": "calculate",
+        "expected_args": {
+          "expression": "1200 + 57"
+        },
+        "predicted_tool": "calculate",
+        "predicted_args": {
+          "expression": "1200 + 57 işlemini yapar mısın"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "92 - 17 sonucunu söyler misin?",
+        "expected_tool": "calculate",
+        "expected_args": {
+          "expression": "92 - 17"
+        },
+        "predicted_tool": "calculate",
+        "predicted_args": {
+          "expression": "92 - 17 sonucunu"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Alarmın tarihini anlatabilir misin?",
+        "expected_tool": null,
+        "expected_args": {},
+        "predicted_tool": "set_alarm",
+        "predicted_args": {
+          "time": "tarihini anlatabilir misin",
+          "label": "Tarihini anlatabilir misin"
+        },
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Bugün hiç mesaj göndermek istemiyorum.",
+        "expected_tool": null,
+        "expected_args": {},
+        "predicted_tool": "calculate",
+        "predicted_args": {
+          "expression": "Bugün"
+        },
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Hava sözcüğüyle bir cümle kur.",
+        "expected_tool": null,
+        "expected_args": {},
+        "predicted_tool": "get_weather",
+        "predicted_args": {
+          "city": "Hava sözcüğüyle bir cümle"
+        },
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Bana kısa bir bilmece sor.",
+        "expected_tool": null,
+        "expected_args": {},
+        "predicted_tool": null,
+        "predicted_args": {},
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": false
+      },
+      {
+        "query": "Mesajımı henüz gönderme.",
+        "expected_tool": null,
+        "expected_args": {},
+        "predicted_tool": "calculate",
+        "predicted_args": {
+          "expression": "henüz gönderme"
+        },
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Matematiği nasıl daha iyi öğrenirim?",
+        "expected_tool": null,
+        "expected_args": {},
+        "predicted_tool": null,
+        "predicted_args": {},
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": false
+      },
+      {
+        "query": "Ankara'nın eski adı nedir?",
+        "expected_tool": null,
+        "expected_args": {},
+        "predicted_tool": "get_weather",
+        "predicted_args": {
+          "city": "Ankara"
+        },
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Yarın için alarm kurma.",
+        "expected_tool": null,
+        "expected_args": {},
+        "predicted_tool": "set_alarm",
+        "predicted_args": {
+          "time": "Yarın"
+        },
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Hesap makinesi ne işe yarar?",
+        "expected_tool": null,
+        "expected_args": {},
+        "predicted_tool": "get_weather",
+        "predicted_args": {
+          "city": "Hesap makinesi ne işe yarar"
+        },
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Görüşürüz, kendine iyi bak.",
+        "expected_tool": null,
+        "expected_args": {},
+        "predicted_tool": "get_weather",
+        "predicted_args": {
+          "city": "Kendine iyi Bak"
+        },
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": true
+      }
+    ]
+  },
+  "generalization": {
+    "total": 40,
+    "tool_correct": 22,
+    "args_correct": 6,
+    "valid": 37,
+    "details": [
+      {
+        "query": "Çanakkale'de bugün hava ne durumda?",
+        "expected_tool": "get_weather",
+        "expected_args": {
+          "city": "Çanakkale"
+        },
+        "predicted_tool": "get_weather",
+        "predicted_args": {
+          "city": "Çanakkale"
+        },
+        "tool_correct": true,
+        "args_correct": true,
+        "valid_format": true
+      },
+      {
+        "query": "Artvin'de şemsiyeye gerek var mı, yağmur yağıyor mu?",
+        "expected_tool": "get_weather",
+        "expected_args": {
+          "city": "Artvin"
+        },
+        "predicted_tool": null,
+        "predicted_args": {},
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": false
+      },
+      {
+        "query": "Malatya için dereceler ne gösteriyor?",
+        "expected_tool": "get_weather",
+        "expected_args": {
+          "city": "Malatya"
+        },
+        "predicted_tool": "send_message",
+        "predicted_args": {
+          "recipient": "Malatya",
+          "message": "Dereceler ne gösteriyor"
+        },
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "İzmit'in şu anki hava durumunu öğrenebilir miyim?",
+        "expected_tool": "get_weather",
+        "expected_args": {
+          "city": "İzmit"
+        },
+        "predicted_tool": "get_weather",
+        "predicted_args": {
+          "city": "öğrenebilir miyim"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Dışarı çıkacağım, Trabzon'da hava sıcak mı?",
+        "expected_tool": "get_weather",
+        "expected_args": {
+          "city": "Trabzon"
+        },
+        "predicted_tool": "calculate",
+        "predicted_args": {
+          "expression": "Trabzon'da hava sıcak mı"
+        },
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Manisa bugün kaç derece gösteriyor?",
+        "expected_tool": "get_weather",
+        "expected_args": {
+          "city": "Manisa"
+        },
+        "predicted_tool": "get_weather",
+        "predicted_args": {
+          "city": "Manisa"
+        },
+        "tool_correct": true,
+        "args_correct": true,
+        "valid_format": true
+      },
+      {
+        "query": "Hava raporunu açar mısın, şehir Erzurum.",
+        "expected_tool": "get_weather",
+        "expected_args": {
+          "city": "Erzurum"
+        },
+        "predicted_tool": "get_weather",
+        "predicted_args": {
+          "city": "şehir Erzurum"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Burdur için hava bilgisini paylaş.",
+        "expected_tool": "get_weather",
+        "expected_args": {
+          "city": "Burdur"
+        },
+        "predicted_tool": "get_weather",
+        "predicted_args": {
+          "city": "için hava bilgisini paylaş"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Aslı'ya 'Kargo geldi' mesajını yolla.",
+        "expected_tool": "send_message",
+        "expected_args": {
+          "recipient": "Aslı",
+          "message": "Kargo geldi"
+        },
+        "predicted_tool": "calculate",
+        "predicted_args": {
+          "expression": "Kargo geldi"
+        },
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Volkan'a şunu yaz: Bugün evdeyim",
+        "expected_tool": "send_message",
+        "expected_args": {
+          "recipient": "Volkan",
+          "message": "Bugün evdeyim"
+        },
+        "predicted_tool": "get_weather",
+        "predicted_args": {
+          "city": "Bugün evdeyim"
+        },
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "İpek'e 'Başlayın' diye mesaj gönderir misin?",
+        "expected_tool": "send_message",
+        "expected_args": {
+          "recipient": "İpek",
+          "message": "Başlayın"
+        },
+        "predicted_tool": "calculate",
+        "predicted_args": {
+          "expression": "Başlayın diye mesaj gönderir misin?"
+        },
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Lütfen Bora'ya 'Köşedeyim' yaz.",
+        "expected_tool": "send_message",
+        "expected_args": {
+          "recipient": "Bora",
+          "message": "Köşedeyim"
+        },
+        "predicted_tool": "get_weather",
+        "predicted_args": {
+          "city": "Bora"
+        },
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Eren'e mesaj geç: Oyun iptal",
+        "expected_tool": "send_message",
+        "expected_args": {
+          "recipient": "Eren",
+          "message": "Oyun iptal"
+        },
+        "predicted_tool": "calculate",
+        "predicted_args": {
+          "expression": "Oyun iptal"
+        },
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Gül'e 'Kahve ister misin?' diye soran bir mesaj ilet.",
+        "expected_tool": "send_message",
+        "expected_args": {
+          "recipient": "Gül",
+          "message": "Kahve ister misin?"
+        },
+        "predicted_tool": "send_message",
+        "predicted_args": {
+          "recipient": "ilet",
+          "message": "Kahve ister misin?"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Banu'ya 'Durağa geldim' mesajını atar mısın?",
+        "expected_tool": "send_message",
+        "expected_args": {
+          "recipient": "Banu",
+          "message": "Durağa geldim"
+        },
+        "predicted_tool": "send_message",
+        "predicted_args": {
+          "recipient": "Banu'ya",
+          "message": "Durağa geldim"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Sinan'a bir mesaj gönder: Akşam konuşuruz",
+        "expected_tool": "send_message",
+        "expected_args": {
+          "recipient": "Sinan",
+          "message": "Akşam konuşuruz"
+        },
+        "predicted_tool": "get_weather",
+        "predicted_args": {
+          "city": "Akşam"
+        },
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "07:44'te çalacak bir alarm ayarla.",
+        "expected_tool": "set_alarm",
+        "expected_args": {
+          "time": "07:44"
+        },
+        "predicted_tool": null,
+        "predicted_args": {},
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": false
+      },
+      {
+        "query": "Saat 15:28 olduğunda uyandır beni.",
+        "expected_tool": "set_alarm",
+        "expected_args": {
+          "time": "15:28"
+        },
+        "predicted_tool": "set_alarm",
+        "predicted_args": {
+          "time": "15:28",
+          "label": "Olduğunda uyandır beni"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "04:21 için uyanma alarmı ekle, etiketi Tren olsun.",
+        "expected_tool": "set_alarm",
+        "expected_args": {
+          "time": "04:21",
+          "label": "Tren"
+        },
+        "predicted_tool": "set_alarm",
+        "predicted_args": {
+          "time": "04:21",
+          "label": "Etiketi Tren olsun"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Alarm saati olarak 22:33 seç.",
+        "expected_tool": "set_alarm",
+        "expected_args": {
+          "time": "22:33"
+        },
+        "predicted_tool": "set_alarm",
+        "predicted_args": {
+          "time": "22:33",
+          "label": "Saati olarak"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "11:56'ya alarm kur lütfen.",
+        "expected_tool": "set_alarm",
+        "expected_args": {
+          "time": "11:56"
+        },
+        "predicted_tool": "set_alarm",
+        "predicted_args": {
+          "time": "11:56",
+          "label": "Kur lütfen"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Yeni bir alarm istiyorum, 16:42'de çalsın.",
+        "expected_tool": "set_alarm",
+        "expected_args": {
+          "time": "16:42"
+        },
+        "predicted_tool": "set_alarm",
+        "predicted_args": {
+          "time": "16:42",
+          "label": "çalsın"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Saat 18:36 için Pilates adlı bir alarm ekle.",
+        "expected_tool": "set_alarm",
+        "expected_args": {
+          "time": "18:36",
+          "label": "Pilates"
+        },
+        "predicted_tool": "set_alarm",
+        "predicted_args": {
+          "time": "18:36",
+          "label": "Için Pilates adlı bir alarm"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Beni 09:58'de kaldırabilir misin?",
+        "expected_tool": "set_alarm",
+        "expected_args": {
+          "time": "09:58"
+        },
+        "predicted_tool": "set_alarm",
+        "predicted_args": {
+          "time": "09:58",
+          "label": "Kaldırabilir misin"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "986 - 54 işleminin cevabı kaç?",
+        "expected_tool": "calculate",
+        "expected_args": {
+          "expression": "986 - 54"
+        },
+        "predicted_tool": "calculate",
+        "predicted_args": {
+          "expression": "986 - 54"
+        },
+        "tool_correct": true,
+        "args_correct": true,
+        "valid_format": true
+      },
+      {
+        "query": "Bana 62 * 32 kaç eder söyler misin?",
+        "expected_tool": "calculate",
+        "expected_args": {
+          "expression": "62 * 32"
+        },
+        "predicted_tool": "calculate",
+        "predicted_args": {
+          "expression": "62 * 32 kaç eder söyler misin"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "56 / 8 işlemini çöz.",
+        "expected_tool": "calculate",
+        "expected_args": {
+          "expression": "56 / 8"
+        },
+        "predicted_tool": "calculate",
+        "predicted_args": {
+          "expression": "56 / 8"
+        },
+        "tool_correct": true,
+        "args_correct": true,
+        "valid_format": true
+      },
+      {
+        "query": "Hızlıca 459 + 283 hesapla.",
+        "expected_tool": "calculate",
+        "expected_args": {
+          "expression": "459 + 283"
+        },
+        "predicted_tool": "calculate",
+        "predicted_args": {
+          "expression": "hesapla"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "(12 + 8) / 4 işleminden ne çıkar?",
+        "expected_tool": "calculate",
+        "expected_args": {
+          "expression": "(12 + 8) / 4"
+        },
+        "predicted_tool": "calculate",
+        "predicted_args": {
+          "expression": "(12 + 8) / 4"
+        },
+        "tool_correct": true,
+        "args_correct": true,
+        "valid_format": true
+      },
+      {
+        "query": "16 * 75 çarpımını ver.",
+        "expected_tool": "calculate",
+        "expected_args": {
+          "expression": "16 * 75"
+        },
+        "predicted_tool": "calculate",
+        "predicted_args": {
+          "expression": "16 * 75 çarpımını ver"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Şunu çözer misin: 712 - 178",
+        "expected_tool": "calculate",
+        "expected_args": {
+          "expression": "712 - 178"
+        },
+        "predicted_tool": "calculate",
+        "predicted_args": {
+          "expression": "712 - 178"
+        },
+        "tool_correct": true,
+        "args_correct": true,
+        "valid_format": true
+      },
+      {
+        "query": "175 + 65 kaç ediyor?",
+        "expected_tool": "calculate",
+        "expected_args": {
+          "expression": "175 + 65"
+        },
+        "predicted_tool": "calculate",
+        "predicted_args": {
+          "expression": "175 + 65 kaç ediyor"
+        },
+        "tool_correct": true,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Bölme işlemini çocuğuma nasıl öğretebilirim?",
+        "expected_tool": null,
+        "expected_args": {},
+        "predicted_tool": "calculate",
+        "predicted_args": {
+          "expression": "çocuğuma nasıl"
+        },
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Şimdilik kimseye bir şey gönderme lütfen.",
+        "expected_tool": null,
+        "expected_args": {},
+        "predicted_tool": "calculate",
+        "predicted_args": {
+          "expression": "Şimdilik"
+        },
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Bana Eskişehir'in tarihi hakkında bilgi ver.",
+        "expected_tool": null,
+        "expected_args": {},
+        "predicted_tool": "get_weather",
+        "predicted_args": {
+          "city": "Bana Eskişehir"
+        },
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Uyandırma alarmı kurmana gerek kalmadı.",
+        "expected_tool": null,
+        "expected_args": {},
+        "predicted_tool": "set_alarm",
+        "predicted_args": {
+          "time": "kurmana"
+        },
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Rüzgâr neden eser?",
+        "expected_tool": null,
+        "expected_args": {},
+        "predicted_tool": "get_weather",
+        "predicted_args": {
+          "city": "Rüzgâr"
+        },
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Sohbet edelim mi biraz?",
+        "expected_tool": null,
+        "expected_args": {},
+        "predicted_tool": "get_weather",
+        "predicted_args": {
+          "city": "Sohbet"
+        },
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Mesaj yazarken imla önemli mi?",
+        "expected_tool": null,
+        "expected_args": {},
+        "predicted_tool": "get_weather",
+        "predicted_args": {
+          "city": "önemli"
+        },
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": true
+      },
+      {
+        "query": "Hava durumu sunucusu olmak istiyorum.",
+        "expected_tool": null,
+        "expected_args": {},
+        "predicted_tool": null,
+        "predicted_args": {},
+        "tool_correct": false,
+        "args_correct": false,
+        "valid_format": false
+      }
+    ]
+  }
+}
