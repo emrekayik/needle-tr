@@ -17,6 +17,8 @@
 
 ### Overview
 
+**[Download Needle-TR Lite](https://huggingface.co/emrekayik/needle-tr/resolve/lite-v1.2.0/needle3-tr-lite.cact)** (54.5 MB, 19 layers). Lite is 14.1% smaller than the default model. [Usage and evaluation](https://github.com/emrekayik/needle-tr/blob/lite-v1.2.0/benchmarks/LITE.md)
+
 `needle-tr` runs Turkish tool calling on-device, generates synthetic data and trains Needle 3 LoRA adapters. Ollama export creates a prompt and schema for a separate base model or GGUF file.
 
 The project builds upon and extends the lightweight on-device foundation model **[Needle](https://github.com/cactus-compute/needle)** (`cactus-needle`) by [Cactus Compute](https://github.com/cactus-compute/needle), bringing specialized Turkish language understanding, dataset pipelines, and training utilities.
@@ -207,6 +209,8 @@ For step-by-step training architecture and dataset formatting, see [FINETUNE_GUI
 ## 🇹🇷 Türkçe
 
 ### Genel Bakış
+
+**[Needle-TR Lite indir](https://huggingface.co/emrekayik/needle-tr/resolve/lite-v1.2.0/needle3-tr-lite.cact)** (54,5 MB, 19 katman). Lite, varsayılan modelden %14,1 daha küçük. [Kullanım ve ölçümler](https://github.com/emrekayik/needle-tr/blob/lite-v1.2.0/benchmarks/LITE.md)
 
 `needle-tr` cihaz üzerinde Türkçe araç çağırma, sentetik veri üretimi ve Needle 3 için LoRA eğitimi sağlar. Ollama komutu ayrı bir temel model veya GGUF için istem ve araç şeması üretir. `.cact` dosyasını dönüştürmez.
 
