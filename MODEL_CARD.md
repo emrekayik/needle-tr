@@ -82,19 +82,26 @@ model = create_agent(weights=weights, shortcuts=False)
 print(model.run("391 + 68 kaç eder?", max_steps=0)["function_calls"])
 ```
 
-## Değerlendirme
+## v1.3.0 ölçümleri · 15 Aralık 2026
 
-![Sonuçlar](benchmark_results.svg)
+**90 referans sorgusu.** Standart ve Lite ağırlıkları v1.2.0 ile aynı. Ajan kipinde Türkçe kurallar açık, model kipinde kapalı. Bu sette kurallar iki modelin de tam eşleşme sayısını değiştirmedi.
 
-| Sorgular | Doğru araç kararı | Argümanlar dahil tam eşleşme |
-| --- | ---: | ---: |
-| Yerleşik 50 soru | 40/50 | 39/50 |
-| Ek 40 soru | 28/40 | 25/40 |
-| Toplam | 68/90 (%75,6) | 64/90 (%71,1) |
+| Ağırlık | Kip | Doğru karar | Tam eşleşme | Medyan | P95 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Standart | Model | 69/90 (%76,7) | 65/90 (%72,2) | 67,9 ms | 117,8 ms |
+| Standart | Ajan | 69/90 (%76,7) | 65/90 (%72,2) | 73,2 ms | 173,2 ms |
+| Lite | Model | 70/90 (%77,8) | 66/90 (%73,3) | 74,3 ms | 205,3 ms |
+| Lite | Ajan | 70/90 (%77,8) | 66/90 (%73,3) | 61,2 ms | 103,7 ms |
 
-Her iki modelde ilk tahmini kestirmeleri kapatarak ölçtük. Başarılı boş çağrı listesi, işlem gerekmeyen sorgularda doğru sayıldı. Sorgular eğitim verisiyle birebir çakışmıyor ancak model seçiminde kullanıldı. [Deney notları](https://github.com/emrekayik/needle-tr/blob/v1.2.0/benchmarks/TRAINING.md) ve [tahminler](https://huggingface.co/emrekayik/needle-tr/blob/v1.2.0/benchmarks/tr-v3.json) ayrıntıları içerir.
+**20 ek Türkçe komut.** Alarm, matematik ve işlem gerektirmeyen ifadelerden oluşan ayrı sette kurallar tam eşleşmeyi Standart modelde 1’den 13’e, Lite’ta 2’den 14’e çıkardı. Bu örnekler yeni komut kurallarını sınamak için seçildi. Sonuçlar genel doğruluk tahmini olarak yorumlanmamalı.
 
-**Sınırlamalar** — Hava durumu aracı seçimi 14/18’den 11/18’e geriledi. Araç gerektirmeyen 18 sorgunun 9’unda model yanlış karar verdi. Mesaj, alarm ve hava araçları örnektir. Gerçek işlemlerde parametreleri doğrulayın ve kullanıcı onayı alın.
+![20 komutta tam eşleşme](benchmark_results.svg)
+
+Referans setinde dört yapılandırma da işlem gerektirmeyen 18 sorgunun yalnızca 9’unda çağrı yapmaktan kaçındı. Gerçek işlemlerden önce çağrıları doğrulayın. Bu 90 sorgu daha önce model seçiminde kullanıldı. Tam eşleşme için hem karar hem tüm argümanlar doğru olmalı.
+
+Her yapılandırmayı macOS arm64 üzerinde üç kez çalıştırdık. Her turda aynı sayıda doğru karar ve tam eşleşme elde edildi. Medyan ve P95, her yapılandırma için ısınma sonrası 270 ilk kararın süresini gösterir. Araçlar çalıştırılmadı. [Yöntem, tahminler ve tekrarlama adımları](https://github.com/emrekayik/needle-tr/tree/main/benchmarks/v1.3.0)
+
+Mesaj, alarm ve hava durumu araçları simülasyondur.
 
 ## Dosyalar
 

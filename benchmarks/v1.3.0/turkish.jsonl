@@ -1,0 +1,20 @@
+{"query":"yarin sabah sekiz bucuga alarm kursana","tool":"set_alarm","arguments":{"time":"08:30","label":"Yarın"}}
+{"query":"Akşam dörde alarm kur","tool":"set_alarm","arguments":{"time":"16:00"}}
+{"query":"Saat yirmi üç için alarm ayarla","tool":"set_alarm","arguments":{"time":"23:00"}}
+{"query":"Bugün öğleden sonra üç buçuğa alarm kurar mısın?","tool":"set_alarm","arguments":{"time":"15:30","label":"Bugün"}}
+{"query":"sabah 06.25'e bir alarm kur","tool":"set_alarm","arguments":{"time":"06:25"}}
+{"query":"Beni yarın sabah sekiz buçukta uyandır.","tool":"set_alarm","arguments":{"time":"08:30","label":"Yarın"}}
+{"query":"Akşam sekizi çeyrek geçe alarm kur.","tool":"set_alarm","arguments":{"time":"20:15"}}
+{"query":"yarin sabah 7:05 icin alarm ayarla","tool":"set_alarm","arguments":{"time":"07:05","label":"Yarın"}}
+{"query":"doksan iki eksi on yedi kaç eder?","tool":"calculate","arguments":{"expression":"92 - 17"}}
+{"query":"yetmis iki bolu dokuz kac","tool":"calculate","arguments":{"expression":"72 / 9"}}
+{"query":"ÜÇ YÜZ ALTI ARTI YİRMİ İKİ KAÇ YAPAR?","tool":"calculate","arguments":{"expression":"306 + 22"}}
+{"query":"kırk bir çarpı sekiz hesapla","tool":"calculate","arguments":{"expression":"41 * 8"}}
+{"query":"dört yüzün yüzde on beşi kaç","tool":"calculate","arguments":{"expression":"400 * 15 / 100"}}
+{"query":"600'ün yüzde yirmisi ne kadar?","tool":"calculate","arguments":{"expression":"600 * 20 / 100"}}
+{"query":"Bana yirmi ile beşin çarpımını söyle.","tool":"calculate","arguments":{"expression":"20 * 5"}}
+{"query":"bin iki yüz artı kırk kaç eder?","tool":"calculate","arguments":{"expression":"1200 + 40"}}
+{"query":"Yarın sabah altıya alarm kurma.","answers":[]}
+{"query":"İki artı ikiyi hesaplamana gerek yok.","answers":[]}
+{"query":"Saat yedi buçuk nasıl yazılır?","answers":[]}
+{"query":"yuzde isareti ne demek","answers":[]}

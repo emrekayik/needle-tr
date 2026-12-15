@@ -1,17 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 344" width="820" height="344" role="img" aria-label="Needle-TR v1.1.0 ve v1.2.0 karşılaştırması">
-<rect width="820" height="344" rx="16" fill="#101c2c"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 292" width="880" height="292" role="img" aria-label="20 Türkçe komutta tam eşleşme / Exact matches on 20 Turkish commands">
+<rect width="880" height="292" rx="16" fill="#101c2c"/>
 <g font-family="Arial,sans-serif" fill="#f1f5f9">
-<text x="30" y="44" font-size="24" font-weight="bold">Needle-TR · 90 Türkçe sorgu</text>
-<text x="30" y="74" font-size="15" fill="#bacce0">İlk model kararı · 50 yerleşik ve 40 ek sorgu</text>
-<text x="584" y="45" font-size="16" fill="#bacce0">● v1.1.0</text>
-<text x="692" y="45" font-size="16" fill="#49dac3">● v1.2.0</text>
-<text x="30" y="130" font-size="17">Doğru araç kararı</text>
-<rect x="221" y="108" width="420" height="12" rx="6" fill="#263951"/><rect x="221" y="108" width="266.00" height="12" rx="6" fill="#bacce0"/><text x="659" y="120" font-size="15" fill="#bacce0">57/90  ·  %63.3</text>
-<rect x="221" y="132" width="420" height="12" rx="6" fill="#263951"/><rect x="221" y="132" width="317.33" height="12" rx="6" fill="#49dac3"/><text x="659" y="144" font-size="15" fill="#49dac3">68/90  ·  %75.6</text>
-<text x="30" y="208" font-size="17">Tam eşleşme</text>
-<rect x="221" y="186" width="420" height="12" rx="6" fill="#263951"/><rect x="221" y="186" width="102.67" height="12" rx="6" fill="#bacce0"/><text x="659" y="198" font-size="15" fill="#bacce0">22/90  ·  %24.4</text>
-<rect x="221" y="210" width="420" height="12" rx="6" fill="#263951"/><rect x="221" y="210" width="298.67" height="12" rx="6" fill="#49dac3"/><text x="659" y="222" font-size="15" fill="#49dac3">64/90  ·  %71.1</text>
-<text x="30" y="286" font-size="17">Araçtan kaçınma</text>
-<rect x="221" y="264" width="420" height="12" rx="6" fill="#263951"/><rect x="221" y="264" width="0.00" height="12" rx="6" fill="#bacce0"/><text x="659" y="276" font-size="15" fill="#bacce0">0/18  ·  %0.0</text>
-<rect x="221" y="288" width="420" height="12" rx="6" fill="#263951"/><rect x="221" y="288" width="210.00" height="12" rx="6" fill="#49dac3"/><text x="659" y="300" font-size="15" fill="#49dac3">9/18  ·  %50.0</text>
+<text x="32" y="42" font-size="22" font-weight="bold">20 Türkçe komut · 20 Turkish commands</text>
+<text x="32" y="72" font-size="16" fill="#c0d0e4">Tam eşleşme / Exact match</text>
+<text x="757" y="42" font-size="17" fill="#c0d0e4">v1.3.0</text>
+<text x="32" y="117" font-size="16">Standard · Model</text><rect x="235" y="102" width="470" height="18" rx="6" fill="#263951"/><rect x="235" y="102" width="23.5" height="18" rx="6" fill="#b8c9e1"/><text x="725" y="117" font-size="17" fill="#b8c9e1">1/20 · 5%</text>
+<text x="32" y="160" font-size="16">Standard · Ajan / Agent</text><rect x="235" y="145" width="470" height="18" rx="6" fill="#263951"/><rect x="235" y="145" width="305.5" height="18" rx="6" fill="#57e4c8"/><text x="725" y="160" font-size="17" fill="#57e4c8">13/20 · 65%</text>
+<text x="32" y="203" font-size="16">Lite · Model</text><rect x="235" y="188" width="470" height="18" rx="6" fill="#263951"/><rect x="235" y="188" width="47.0" height="18" rx="6" fill="#b8c9e1"/><text x="725" y="203" font-size="17" fill="#b8c9e1">2/20 · 10%</text>
+<text x="32" y="246" font-size="16">Lite · Ajan / Agent</text><rect x="235" y="231" width="470" height="18" rx="6" fill="#263951"/><rect x="235" y="231" width="329.0" height="18" rx="6" fill="#57e4c8"/><text x="725" y="246" font-size="17" fill="#57e4c8">14/20 · 70%</text>
 </g></svg>

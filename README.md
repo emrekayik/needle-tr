@@ -103,11 +103,11 @@ ollama run needle-tr "25 * 4 hesapla"
 
 ```bash
 # Score model predictions without shortcuts or tool execution
-uv run needle-tr benchmark --target model --suite
+uv run needle-tr benchmark --target model --suite --no-readme --chart model.svg
 uv run needle-tr benchmark --target agent --suite --no-readme --chart agent.svg
 
 # Evaluate Ollama model
-uv run needle-tr benchmark --target ollama --ollama-model needle-tr
+uv run needle-tr benchmark --target ollama --ollama-model needle-tr --no-readme --chart ollama.svg
 ```
 
 #### 5. Release & Publishing
@@ -221,17 +221,24 @@ uv run python examples/stok_sorgula.py "Stok sorgula: Kalem"
 <a id="benchmark"></a>
 
 <!-- BENCHMARK_START -->
-### Benchmark results
+### v1.3.0 benchmark · 15 December 2026
 
-![Model comparison](https://raw.githubusercontent.com/emrekayik/needle-tr/v1.2.0/benchmark_results.svg)
+**90 reference queries.** Standard and Lite used the same weights as v1.2.0. The agent enables Turkish rules. Model mode disables them. Both modes scored the same number of exact matches on this set.
 
-| First model decision | v1.1.0 | v1.2.0 |
-| --- | ---: | ---: |
-| Correct tool or abstention | 57/90 (63.3%) | 68/90 (75.6%) |
-| Exact match including arguments | 22/90 (24.4%) | 64/90 (71.1%) |
-| Correct abstention | 0/18 | 9/18 |
+| Weights | Mode | Correct decision | Exact match | Median | P95 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Standard | Model | 69/90 (76.7%) | 65/90 (72.2%) | 67.9 ms | 117.8 ms |
+| Standard | Agent | 69/90 (76.7%) | 65/90 (72.2%) | 73.2 ms | 173.2 ms |
+| Lite | Model | 70/90 (77.8%) | 66/90 (73.3%) | 74.3 ms | 205.3 ms |
+| Lite | Agent | 70/90 (77.8%) | 66/90 (73.3%) | 61.2 ms | 103.7 ms |
 
-Both models were rescored with shortcuts disabled. The 50 built-in and 40 additional queries were used for model selection. Weather tool selection fell from 14/18 to 11/18. Check proposed calls before performing real actions. [Methods](https://github.com/emrekayik/needle-tr/blob/v1.2.0/benchmarks/TRAINING.md) · [Predictions](https://github.com/emrekayik/needle-tr/blob/v1.2.0/benchmarks/tr-v3.json) · [Weights](https://huggingface.co/emrekayik/needle-tr/tree/v1.2.0)
+**20 additional Turkish commands.** On this separate set of alarm, arithmetic and no-action prompts, the rules increased exact matches from 1 to 13 for Standard and from 2 to 14 for Lite. These examples target the new parser and do not estimate overall accuracy.
+
+![Exact matches on the 20-command set](https://raw.githubusercontent.com/emrekayik/needle-tr/main/benchmark_results.svg)
+
+On the reference set, all four configurations correctly abstained on only 9 of 18 no-action queries. Review calls before execution. The 90 queries were used for model selection. Exact matches require the right decision and all arguments.
+
+Each configuration ran three times on macOS arm64. Counts were identical across runs. Median and P95 cover 270 warm first decisions per configuration, excluding tool execution. [Method, predictions and reproduction steps](https://github.com/emrekayik/needle-tr/tree/main/benchmarks/v1.3.0)
 <!-- BENCHMARK_END -->
 
 ---
@@ -344,11 +351,11 @@ ollama run needle-tr "25 * 4 hesapla"
 
 ```bash
 # Modeli kural tabanlı kestirmeler ve araç çalıştırma olmadan ölç
-uv run needle-tr benchmark --target model --suite
+uv run needle-tr benchmark --target model --suite --no-readme --chart model.svg
 uv run needle-tr benchmark --target agent --suite --no-readme --chart agent.svg
 
 # Ollama modelini test et
-uv run needle-tr benchmark --target ollama --ollama-model needle-tr
+uv run needle-tr benchmark --target ollama --ollama-model needle-tr --no-readme --chart ollama.svg
 ```
 
 #### 5. Sürüm Yayınlama (`Release & Publish`)
@@ -460,17 +467,24 @@ uv run python examples/stok_sorgula.py "Stok sorgula: Kalem"
 ---
 
 <!-- BENCHMARK_TR_START -->
-### Model karşılaştırması
+### v1.3.0 ölçümleri · 15 Aralık 2026
 
-![Model karşılaştırması](https://raw.githubusercontent.com/emrekayik/needle-tr/v1.2.0/benchmark_results.svg)
+**90 referans sorgusu.** Standart ve Lite ağırlıkları v1.2.0 ile aynı. Ajan kipinde Türkçe kurallar açık, model kipinde kapalı. Bu sette kurallar iki modelin de tam eşleşme sayısını değiştirmedi.
 
-| İlk model kararı | v1.1.0 | v1.2.0 |
-| --- | ---: | ---: |
-| Doğru araç veya çağrıdan kaçınma | 57/90 (%63,3) | 68/90 (%75,6) |
-| Argümanlar dahil tam eşleşme | 22/90 (%24,4) | 64/90 (%71,1) |
-| Gereksiz çağrıdan kaçınma | 0/18 | 9/18 |
+| Ağırlık | Kip | Doğru karar | Tam eşleşme | Medyan | P95 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Standart | Model | 69/90 (%76,7) | 65/90 (%72,2) | 67,9 ms | 117,8 ms |
+| Standart | Ajan | 69/90 (%76,7) | 65/90 (%72,2) | 73,2 ms | 173,2 ms |
+| Lite | Model | 70/90 (%77,8) | 66/90 (%73,3) | 74,3 ms | 205,3 ms |
+| Lite | Ajan | 70/90 (%77,8) | 66/90 (%73,3) | 61,2 ms | 103,7 ms |
 
-İki modeli de kestirmeler kapalıyken yeniden ölçtük. Model seçiminde 50 yerleşik ve 40 ek sorguyu kullandık. Hava durumu aracı seçiminde başarı 14/18’den 11/18’e düştü. Gerçek işlemlerden önce çağrıları doğrulayın. [Yöntem](https://github.com/emrekayik/needle-tr/blob/v1.2.0/benchmarks/TRAINING.md) · [Tahminler](https://github.com/emrekayik/needle-tr/blob/v1.2.0/benchmarks/tr-v3.json) · [Ağırlıklar](https://huggingface.co/emrekayik/needle-tr/tree/v1.2.0)
+**20 ek Türkçe komut.** Alarm, matematik ve işlem gerektirmeyen ifadelerden oluşan ayrı sette kurallar tam eşleşmeyi Standart modelde 1’den 13’e, Lite’ta 2’den 14’e çıkardı. Bu örnekler yeni komut kurallarını sınamak için seçildi. Sonuçlar genel doğruluk tahmini olarak yorumlanmamalı.
+
+![20 komutta tam eşleşme](https://raw.githubusercontent.com/emrekayik/needle-tr/main/benchmark_results.svg)
+
+Referans setinde dört yapılandırma da işlem gerektirmeyen 18 sorgunun yalnızca 9’unda çağrı yapmaktan kaçındı. Gerçek işlemlerden önce çağrıları doğrulayın. Bu 90 sorgu daha önce model seçiminde kullanıldı. Tam eşleşme için hem karar hem tüm argümanlar doğru olmalı.
+
+Her yapılandırmayı macOS arm64 üzerinde üç kez çalıştırdık. Her turda aynı sayıda doğru karar ve tam eşleşme elde edildi. Medyan ve P95, her yapılandırma için ısınma sonrası 270 ilk kararın süresini gösterir. Araçlar çalıştırılmadı. [Yöntem, tahminler ve tekrarlama adımları](https://github.com/emrekayik/needle-tr/tree/main/benchmarks/v1.3.0)
 <!-- BENCHMARK_TR_END -->
 
 ---
