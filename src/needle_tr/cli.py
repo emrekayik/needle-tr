@@ -6,6 +6,7 @@ import argparse
 import sys
 from pathlib import Path
 
+from . import developer_cli, models
 from .benchmark import generate_benchmark_svg, run_benchmark, update_readme_benchmark
 from .dataset_generator import build_dataset
 from .export_ollama import write_modelfile
@@ -159,12 +160,54 @@ def cmd_release(args):
     )
 
 
+def cmd_models(args):
+    name = getattr(args, "name", None)
+    action = args.action
+    try:
+        if action == "list":
+            for key in models.MODELS:
+                print(models.describe(key))
+        elif action == "pull":
+            print(f"Doğrulandı: {models.pull(name)}")
+            print(f"Seçmek için: needle-tr models use {name}")
+            return
+        elif action == "use":
+            models.use(name)
+        elif action == "remove":
+            models.remove(name)
+            print(f"{name} kaldırıldı.")
+        elif action == "info" and name:
+            model = models.MODELS[name]
+            print(models.describe(name))
+            print(f"Dosya: {models.model_path(name)}")
+            print(f"Beklenen SHA-256: {model.sha256}")
+            return
+        print(f"Seçim: {models.selected()}")
+        path = models.local_weights()
+        print(f"Etkin kaynak: {path or 'Hugging Face (otomatik)'}")
+    except (OSError, ValueError, RuntimeError) as exc:
+        raise SystemExit(f"Model hatası: {exc}") from exc
+
+
 def main():
     parser = argparse.ArgumentParser(
         prog="needle-tr",
         description="Needle-TR: Needle 3 Türkçe Araç Çağırıcı ve Fine-Tuning Sistemi (Cactus Compute)",
     )
     subparsers = parser.add_subparsers(dest="command", help="Alt komutlar")
+
+    developer_cli.register(parser, subparsers)
+    model_parser = subparsers.add_parser("models", help="Standart ve Lite modellerini yönet")
+    actions = model_parser.add_subparsers(dest="action", required=True)
+    model_parser.set_defaults(func=cmd_models)
+    names = list(models.MODELS)
+    actions.add_parser("list", help="Modelleri ve kurulum durumlarını göster")
+    actions.add_parser("pull", help="İndir ve SHA-256 ile doğrula").add_argument("name", choices=names)
+    actions.add_parser("use", help="Varsayılan modeli seç").add_argument("name", choices=names + ["auto"])
+    actions.add_parser("info", help="Etkin kaynağı veya model bilgisini göster").add_argument(
+        "name", choices=names, nargs="?"
+    )
+    actions.add_parser("remove", help="Yönetilen model dosyasını kaldır").add_argument("name", choices=names)
 
     # generate-data
     p_gen = subparsers.add_parser("generate-data", help="Needle 3 formatında Türkçe veri seti üret")
@@ -251,11 +294,18 @@ def main():
     p_release.set_defaults(func=cmd_release)
 
     args, unknown = parser.parse_known_args()
+    if unknown and args.command in {"models", "init", "add-tool", "doctor", "version", "chat"}:
+        parser.error("Bilinmeyen seçenekler: " + " ".join(unknown))
     if not hasattr(args, "func"):
         parser.print_help()
         sys.exit(1)
 
-    args.func(args)
+    try:
+        args.func(args)
+    except (OSError, ValueError, RuntimeError) as exc:
+        if args.command not in {"init", "add-tool", "doctor", "chat"}:
+            raise
+        parser.error(str(exc))
 
 
 if __name__ == "__main__":

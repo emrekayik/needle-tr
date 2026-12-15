@@ -154,6 +154,23 @@ assert "hata" in stok_sorgula("Cetvel")
 
 Stokta kalmayan ürün ile katalogda bulunmayan ürün ayrı sonuçlar döndürür. Kendi aracınızda da geçersiz girdileri ve boş sonuçları tanımlayın.
 
+v1.3.0 ile gelen `@tool` fonksiyonu doğrudan çağrılabilir durumda tutar. Aracı yalnızca onu listeye ekleyen ajanlar kullanır. Mevcut `create_agent` çağrıları ve dekoratörsüz fonksiyonlar da desteklenir.
+
+```python
+from needle_tr import Agent, tool
+
+@tool(name="stok_sorgula", description="Ürünün stokta kaç adet kaldığını sorgular.",
+      triggers=["stok", "kaç adet"])
+def stok_bul(urun: str) -> dict:
+    return {"urun": urun, "adet": {"kalem": 12}.get(urun.lower())}
+
+ajan = Agent(tools=[stok_bul])
+print(ajan.schemas())
+print(ajan.schemas(format="openai"))
+```
+
+`name` modelin gördüğü adı, `description` açıklamayı değiştirir. `triggers` Needle şemasına eklenir ve OpenAI biçiminde çıkarılır. Aynı ajan içinde iki araç aynı adı kullanamaz. Fonksiyonlar senkron olmalı ve parametrelerini isimle alabilmelidir.
+
 ### 2. Modelin göreceği şemayı inceleyin
 
 ```bash
@@ -166,22 +183,22 @@ uv run python examples/stok_sorgula.py --schema
 
 ```python
 from examples.stok_sorgula import stok_sorgula, sorgula
-from needle_tr import create_agent
+from needle_tr import Agent
 from needle_tr.tools import ACTIVE_TOOLS
 
-ajan = create_agent(tools=[stok_sorgula])
-tahmin = ajan.run("Stok sorgula: Kalem", max_steps=0)
-print(tahmin["function_calls"])
+ajan = Agent(tools=[stok_sorgula])
+print(ajan.schemas())
+print(ajan.preview("Stok sorgula: Kalem"))
 print(sorgula(ajan, "Defter stokta var mı?"))
 
 # Yerleşik araçları da kullanmak isterseniz bu listeyi verin.
 tum_araclar = [*ACTIVE_TOOLS, stok_sorgula]
-karma_ajan = create_agent(tools=tum_araclar)
+karma_ajan = Agent(tools=tum_araclar)
 ```
 
 `tools=` yalnızca bu ajan için geçerlidir. Hazır `needle_tr.agent` ve `needle-tr run` kendi araç listelerini kullanır. Özel liste verildiğinde yerleşik hava ve hesaplama kestirmeleri devreye girmez.
 
-`max_steps=0` araçları çalıştırmadan tahmini döndürür. Beklenen çağrı aşağıdaki gibidir.
+`preview()` araçları çalıştırmadan `run(..., max_steps=0)` yanıtının `function_calls` listesini döndürür. Sonraki `run()` yeni bir tahmin üretir. Beklenen çağrı aşağıdaki gibidir.
 
 ```json
 [{"name":"stok_sorgula","arguments":{"urun":"Kalem"}}]

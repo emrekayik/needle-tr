@@ -22,6 +22,24 @@ base_model: Cactus-Compute/needle3
 
 > **Needle-TR**, harici LLM'lere (Qwen, Llama vb.) ihtiyaç duymadan, doğrudan **[Cactus Needle 3](https://huggingface.co/Cactus-Compute/needle3)** mimarisi üzerine inşa edilmiş ve Türkçe fonksiyon çağırma (**Tool Calling**) için yerel olarak fine-tune edilmiş orijinal **Needle** modelidir.
 
+## Needle-TR v1.3.0
+
+- Türkçe saat, yüzde ve dört işlem komutlarını yazıyla veya Türkçe karakter kullanmadan girebilirsiniz.
+- `@tool` ile tanımladığınız fonksiyonları `Agent` üzerinden kullanabilir, `preview()` ile önerilen çağrıları çalıştırmadan görebilirsiniz.
+- `models` komutuyla Standart ve Lite modellerini indirebilir, doğrulayabilir ve seçebilirsiniz.
+- `init`, `add-tool`, `chat`, `doctor` ve `version` komutları eklendi.
+
+```bash
+python -m pip install --upgrade "needle-tr==1.3.0"
+needle-tr doctor
+needle-tr models list
+needle-tr chat --preview
+```
+
+Standart ve Lite ağırlıkları aynı kaldı. Her sohbet satırı bağımsız işlenir. Alarm, mesaj ve hava durumu araçları simülasyondur.
+
+[Özel araç rehberi](https://github.com/emrekayik/needle-tr/blob/v1.3.0/FINETUNE_GUIDE.md#ozel-arac) · [Model dosyaları](https://huggingface.co/emrekayik/needle-tr/tree/v1.3.0)
+
 ## Needle-TR Lite v1.2.0
 
 Needle-TR Lite, v1.2.0 ağırlıklarından üretilen 19 katmanlı bir modeldir. Boyutu 54,5 MB ile standart modelden %14,1 daha küçüktür. Standart model varsayılan olarak kalır.
@@ -31,7 +49,7 @@ Needle-TR Lite, v1.2.0 ağırlıklarından üretilen 19 katmanlı bir modeldir. 
 Model seçiminde kullanılan 90 sorguda iki ölçümde de 65 tam eşleşme (%72,2) elde edildi. Özel stok aracı dört denemede doğru çağrıldı. Gerçek işlemlerden önce araç ve parametreleri doğrulayın.
 
 ```bash
-pip install "needle-tr==1.2.0"
+pip install "needle-tr==1.3.0"
 ```
 
 ```python
@@ -47,10 +65,10 @@ SHA-256 `4a47946e2278649bb6e74a434e688e08b93fa09cdbae74710a514eaf95e61aad`
 
 ## Standart model v1.2.0
 
-Bu sürüm 240 Türkçe örnekle eğitilen yeni Needle 3 ağırlıklarını, LoRA adaptörünü ve [özel araç geliştirme rehberini](https://github.com/emrekayik/needle-tr/blob/v1.2.0/FINETUNE_GUIDE.md#ozel-arac) içerir.
+Bu sürüm 240 Türkçe örnekle eğitilen yeni Needle 3 ağırlıklarını, LoRA adaptörünü ve [özel araç geliştirme rehberini](https://github.com/emrekayik/needle-tr/blob/v1.3.0/FINETUNE_GUIDE.md#ozel-arac) içerir.
 
 ```bash
-pip install "needle-tr==1.2.0"
+pip install "needle-tr==1.3.0"
 ```
 
 Eski bir yerel model varsa aşağıdaki kod sürümü açıkça seçer.
@@ -83,5 +101,5 @@ Her iki modelde ilk tahmini kestirmeleri kapatarak ölçtük. Başarılı boş �
 - `needle3-tr.cact` yerel modeldir. SHA-256 değeri `9029186908d0272be018964d898efcbd8fb7e6ef341ad6ffc01028eaad169806`.
 - `checkpoints/needle_lora.safetensors` bu sürümün Needle 3 adaptörüdür.
 - `data/v1.2.0/train.jsonl` eğitimde kullanılan 240 örneği içerir. Diğer veri dosyaları eski sürümlere aittir.
-- `python/needle_tr-1.2.0-py3-none-any.whl` kurulabilir Python paketidir.
-- [Stok sorgulama örneği](https://github.com/emrekayik/needle-tr/blob/v1.2.0/examples/stok_sorgula.py) özel fonksiyon kaydını ve çağrı doğrulamayı gösterir.
+- `python/needle_tr-1.3.0-py3-none-any.whl` kurulabilir Python paketidir.
+- [Stok sorgulama örneği](https://github.com/emrekayik/needle-tr/blob/v1.3.0/examples/stok_sorgula.py) özel fonksiyon kaydını ve çağrı doğrulamayı gösterir.

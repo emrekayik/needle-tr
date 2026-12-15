@@ -3,12 +3,13 @@
 import argparse
 import json
 
-from needle_tr import create_agent
+from needle_tr import Agent, tool
 from needle_tr.tools import get_tools_schema
 
 STOK = {"kalem": 12, "defter": 0, "silgi": 5}
 
 
+@tool
 def stok_sorgula(urun: str) -> dict:
     """Ürünün stokta kaç adet kaldığını sorgular."""
     if not isinstance(urun, str) or not urun.strip():
@@ -43,7 +44,7 @@ def main():
     if args.schema:
         print(json.dumps(get_tools_schema([stok_sorgula]), ensure_ascii=False, indent=2))
         return
-    ajan = create_agent(tools=[stok_sorgula], weights=args.weights)
+    ajan = Agent(tools=[stok_sorgula], weights=args.weights)
     try:
         sonuc = sorgula(ajan, args.soru)
     except ValueError as exc:

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from copy import deepcopy
 import ast
 import math
 import operator
@@ -70,12 +71,43 @@ ACTIVE_TOOLS: List[Callable[..., Any]] = [
 ]
 
 
+def tool(fn=None, *, name=None, description=None, triggers=None):
+    """Expose a synchronous function to Needle without registering it globally."""
+    def decorate(target):
+        import needle
+
+        if inspect.iscoroutinefunction(target):
+            raise TypeError("Needle araçları senkron olmalıdır.")
+        if any(p.kind == p.POSITIONAL_ONLY for p in inspect.signature(target).parameters.values()):
+            raise TypeError("Araç parametreleri isimle çağrılabilmelidir.")
+        if name is not None and (not isinstance(name, str) or not name.strip()):
+            raise ValueError("Araç adı boş olamaz.")
+        if description is not None and (not isinstance(description, str) or not description.strip()):
+            raise ValueError("Araç açıklaması boş olamaz.")
+        if triggers is not None and (
+            not isinstance(triggers, (list, tuple))
+            or any(not isinstance(t, str) or not t.strip() for t in triggers)
+        ):
+            raise ValueError("triggers metinlerden oluşan bir liste olmalıdır.")
+        needle.tool(target, triggers=triggers)
+        if name is not None:
+            target._needle_tool["name"] = name.strip()
+        if description is not None:
+            target._needle_tool["description"] = description.strip()
+        return target
+
+    return decorate if fn is None else decorate(fn)
+
+
 def get_needle_tools_schema(tools: Optional[List[Callable[..., Any]]] = None) -> List[Dict[str, Any]]:
     """Needle 3 modelinin doğrudan kabul ettiği araç şemalarını üretir."""
     target_tools = tools if tools is not None else ACTIVE_TOOLS
     try:
         import needle
-        return [needle.build_schema(fn) for fn in target_tools]
+        return [
+            deepcopy(getattr(fn, "_needle_tool", None)) or needle.build_schema(fn)
+            for fn in target_tools
+        ]
     except Exception:
         # needle yüklü değilse fallback şema oluşturucu
         type_map = {
@@ -116,7 +148,7 @@ def get_tools_schema(
         return [
             {
                 "type": "function",
-                "function": s,
+                "function": {k: v for k, v in s.items() if k != "triggers"},
             }
             for s in needle_schemas
         ]

@@ -123,6 +123,39 @@ uv run needle-tr release patch --push
 
 ---
 
+### Create a project and try the CLI
+
+```bash
+uv run needle-tr version
+uv run needle-tr doctor
+uv run needle-tr init demo
+uv run needle-tr add-tool fiyat_sorgula --directory demo
+uv run python demo/app.py "Stok sorgula: Kalem"
+uv run needle-tr chat --preview
+```
+
+Run these commands from the repository root. The generated project targets Needle-TR 1.3.0. Edit `demo/araclar/fiyat_sorgula.py` to replace the sample echo function. Keep the function name identical to the file stem. The app imports each public Python module in `araclar/` and previews calls. Use trusted project files only.
+
+`chat` uses built-in tools and treats each line independently. Use `/tools` to list tools, `/exit` to quit, and `--weights FILE` for a local model. Omit `--preview` to run tools. `doctor` checks installed packages and local weight selection without downloading a model.
+
+### Manage local models
+
+```bash
+uv run needle-tr models list
+uv run needle-tr models pull lite
+uv run needle-tr models use lite
+uv run needle-tr models info
+uv run needle-tr models info lite
+uv run needle-tr models pull standard
+uv run needle-tr models use standard
+uv run needle-tr models remove lite
+uv run needle-tr models use auto
+```
+
+`pull` checks the file size and SHA-256 before installation. `use` saves a selection for new agents. `list` reports managed installations only. Files live in `~/.cache/needle-tr/models`. Set `NEEDLE_TR_HOME` to change the parent directory.
+
+Explicit `weights=` or `--weights` takes priority, followed by a valid `NEEDLE_TR_WEIGHTS` path, then the saved selection. In `auto` mode the agent checks project weights first, then a managed standard model and finally Hugging Face. Removing a selected model restores `auto`. Project files and the shared Hugging Face cache are preserved.
+
 ### 🐍 Python Agent Usage
 
 Run on-device inference using the Python library:
@@ -145,23 +178,38 @@ Or run the pre-configured CLI agent:
 uv run needle-agent
 ```
 
-### Add your own tool
+### Turkish commands
 
-Define a typed Python function with a short docstring. Pass it to `create_agent` and inspect the proposed calls before running any tool.
+The built-in agent recognizes Turkish number words from 0 to 999, simple arithmetic, percentages and common alarm times. ASCII spellings are supported. The alarm is simulated. Today and tomorrow are labels only. Use `shortcuts=False` to evaluate the raw model. Custom tool lists skip these rules.
 
 ```python
-from needle_tr import create_agent
+from needle_tr import parse_turkish_command
 
+print(parse_turkish_command("yarin sabah yedi bucuga alarm kursana"))
+# {'name': 'set_alarm', 'arguments': {'time': '07:30', 'label': 'Yarın'}}
+print(parse_turkish_command("iki yüz ellinin yüzde on sekizi kaç"))
+# {'name': 'calculate', 'arguments': {'expression': '250 * 18 / 100'}}
+```
+
+### Add your own tool
+
+Decorate a typed Python function with `@tool` and pass it to `Agent`. Use `preview()` to inspect calls without executing them. Each `run()` makes a new prediction and may execute tools automatically.
+
+```python
+from needle_tr import Agent, tool
+
+@tool
 def stok_sorgula(urun: str) -> dict:
     """Ürünün stokta kaç adet kaldığını sorgular."""
     stok = {"kalem": 12, "defter": 0}
     return {"urun": urun, "adet": stok.get(urun.strip().lower())}
 
-ajan = create_agent(tools=[stok_sorgula])
-print(ajan.run("Stok sorgula: Kalem", max_steps=0)["function_calls"])
+ajan = Agent(tools=[stok_sorgula])
+print(ajan.preview("Stok sorgula: Kalem"))
+print(ajan.run("Stok sorgula: Kalem")["results"])
 ```
 
-Passing `tools` replaces the default list. Use `tools=[*ACTIVE_TOOLS, stok_sorgula]` to keep the built-ins after importing `ACTIVE_TOOLS` from `needle_tr.tools`. Run the [complete example](https://github.com/emrekayik/needle-tr/blob/v1.2.0/examples/stok_sorgula.py) from the repository root.
+Passing `tools` replaces the default list. Use `tools=[*ACTIVE_TOOLS, stok_sorgula]` to keep the built-ins after importing `ACTIVE_TOOLS` from `needle_tr.tools`. Run the [complete example](https://github.com/emrekayik/needle-tr/blob/v1.3.0/examples/stok_sorgula.py) from the repository root.
 
 ```bash
 uv run python examples/stok_sorgula.py --schema
@@ -190,7 +238,7 @@ Both models were rescored with shortcuts disabled. The 50 built-in and 40 additi
 
 ### 📚 Detailed Documentation
 
-For step-by-step training architecture and dataset formatting, see [FINETUNE_GUIDE.md](https://github.com/emrekayik/needle-tr/blob/v1.2.0/FINETUNE_GUIDE.md).
+For step-by-step training architecture and dataset formatting, see [FINETUNE_GUIDE.md](https://github.com/emrekayik/needle-tr/blob/v1.3.0/FINETUNE_GUIDE.md).
 
 ---
 
@@ -316,6 +364,39 @@ uv run needle-tr release patch --push
 
 ---
 
+### Proje oluşturma ve terminal kullanımı
+
+```bash
+uv run needle-tr version
+uv run needle-tr doctor
+uv run needle-tr init demo
+uv run needle-tr add-tool fiyat_sorgula --directory demo
+uv run python demo/app.py "Stok sorgula: Kalem"
+uv run needle-tr chat --preview
+```
+
+Komutları depo kökünde çalıştırın. Oluşturulan projenin bağımlılık dosyası Needle-TR 1.3.0 sürümünü hedefliyor. `demo/araclar/fiyat_sorgula.py` içindeki örnek fonksiyon kendisine verilen metni döndürür. Kendi işleminizi yazarken fonksiyon adıyla dosya adını aynı tutun. `app.py`, `araclar/` içinde adı alt çizgiyle başlamayan Python modüllerini içe aktarır ve önerilen çağrıları gösterir. Yalnızca güvendiğiniz proje dosyalarını çalıştırın.
+
+`chat` yerleşik araçları kullanır. Her satır bağımsız bir sorgudur. `/tools` araçları listeler, `/exit` oturumu kapatır. Yerel model için `--weights DOSYA` ekleyin. Araçları çalıştırmak için `--preview` seçeneğini kaldırın. `doctor` kurulu paketleri ve yerel ağırlık seçimini model indirmeden denetler.
+
+### Yerel model yönetimi
+
+```bash
+uv run needle-tr models list
+uv run needle-tr models pull lite
+uv run needle-tr models use lite
+uv run needle-tr models info
+uv run needle-tr models info lite
+uv run needle-tr models pull standard
+uv run needle-tr models use standard
+uv run needle-tr models remove lite
+uv run needle-tr models use auto
+```
+
+`pull` modeli indirip boyutunu ve SHA-256 özetini doğrular. `use` seçimi yeni ajanlar için kaydeder. `list` yalnızca model yöneticisinin kurduğu kopyaları listeler. Kurulum dizini `~/.cache/needle-tr/models` olup üst dizini `NEEDLE_TR_HOME` ile değiştirebilirsiniz.
+
+Öncelik sırası açıkça verilen `weights=` veya `--weights` yolu, geçerli `NEEDLE_TR_WEIGHTS` yolu ve kaydedilen seçimdir. `auto` önce proje ağırlıklarını, ardından kurulu Standart modeli ve son olarak Hugging Face’i dener. Seçili modeli kaldırınca `auto` etkinleşir. Projedeki ağırlıklar ve ortak Hugging Face önbelleği korunur.
+
 ### 🐍 Python Ajanı Kullanımı (`On-Device Inference`)
 
 Python kodunuz içerisinden yerel **tool calling** (araç çağırma) ajanını çalıştırma:
@@ -338,23 +419,38 @@ Hazır terminal ajanıyla denemek için:
 uv run needle-agent
 ```
 
-### Kendi aracınızı ekleyin
+### Türkçe komutlar
 
-Parametre türlerini ve aracın görevini belirten kısa bir açıklama yazın. Fonksiyonu `create_agent` ile kaydedin. Önce modelin hangi çağrıyı önerdiğini inceleyin.
+Yerleşik ajan 0–999 arasındaki yazıyla belirtilmiş sayıları, iki sayılı dört işlemleri, yüzdeleri ve bazı saat ifadelerini tanır. Türkçe karakterler olmadan da deneyebilirsiniz. Alarm bir simülasyondur. “Bugün” ve “Yarın” yalnızca etikete yazılır. Ham modeli ölçmek için `shortcuts=False` kullanın. Özel araç listelerinde bu kurallar devreye girmez.
 
 ```python
-from needle_tr import create_agent
+from needle_tr import parse_turkish_command
 
+print(parse_turkish_command("yarin sabah yedi bucuga alarm kursana"))
+# {'name': 'set_alarm', 'arguments': {'time': '07:30', 'label': 'Yarın'}}
+print(parse_turkish_command("iki yüz ellinin yüzde on sekizi kaç"))
+# {'name': 'calculate', 'arguments': {'expression': '250 * 18 / 100'}}
+```
+
+### Kendi aracınızı ekleyin
+
+Fonksiyonunuzu `@tool` ile tanımlayıp `Agent` listesine ekleyin. `preview()` önerileri aracı çalıştırmadan gösterir. Her `run()` yeni bir tahmin üretir ve araçları otomatik çalıştırabilir.
+
+```python
+from needle_tr import Agent, tool
+
+@tool
 def stok_sorgula(urun: str) -> dict:
     """Ürünün stokta kaç adet kaldığını sorgular."""
     stok = {"kalem": 12, "defter": 0}
     return {"urun": urun, "adet": stok.get(urun.strip().lower())}
 
-ajan = create_agent(tools=[stok_sorgula])
-print(ajan.run("Stok sorgula: Kalem", max_steps=0)["function_calls"])
+ajan = Agent(tools=[stok_sorgula])
+print(ajan.preview("Stok sorgula: Kalem"))
+print(ajan.run("Stok sorgula: Kalem")["results"])
 ```
 
-Verdiğiniz liste varsayılan araçların yerini alır. [Adım adım rehber](https://github.com/emrekayik/needle-tr/blob/v1.2.0/FINETUNE_GUIDE.md#ozel-arac) şema oluşturmayı, mevcut araçları korumayı ve eğitim örneği hazırlamayı gösterir. [Çalışan örneği](https://github.com/emrekayik/needle-tr/blob/v1.2.0/examples/stok_sorgula.py) proje kökünde deneyebilirsiniz.
+Verdiğiniz liste varsayılan araçların yerini alır. [Adım adım rehber](https://github.com/emrekayik/needle-tr/blob/v1.3.0/FINETUNE_GUIDE.md#ozel-arac) şema oluşturmayı, mevcut araçları korumayı ve eğitim örneği hazırlamayı gösterir. [Çalışan örneği](https://github.com/emrekayik/needle-tr/blob/v1.3.0/examples/stok_sorgula.py) proje kökünde deneyebilirsiniz.
 
 ```bash
 uv run python examples/stok_sorgula.py --schema
@@ -381,7 +477,7 @@ uv run python examples/stok_sorgula.py "Stok sorgula: Kalem"
 
 ### 📚 Detaylı Rehber
 
-Model eğitimi mimarisi, veri formatları ve hiperparametreler için [FINETUNE_GUIDE.md](https://github.com/emrekayik/needle-tr/blob/v1.2.0/FINETUNE_GUIDE.md) dokümanını inceleyebilirsiniz.
+Model eğitimi mimarisi, veri formatları ve hiperparametreler için [FINETUNE_GUIDE.md](https://github.com/emrekayik/needle-tr/blob/v1.3.0/FINETUNE_GUIDE.md) dokümanını inceleyebilirsiniz.
 
 ---
 
